@@ -22,7 +22,7 @@ export const PRICING_FAQS_CANDIDATES: FaqItem[] = [
   {
     question: 'Do credits roll over?',
     answer:
-      'Plan credits last 30 days from when they arrive. Top up credits, which you can buy while a paid plan is active, last 90 days.',
+      'Plan credits last 30 days from when they arrive. Top up credits, which you can buy while a paid plan is active, last until that plan ends.',
   },
   {
     question: 'What happens when I run out of credits?',
