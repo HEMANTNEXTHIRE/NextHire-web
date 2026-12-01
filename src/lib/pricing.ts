@@ -14,69 +14,118 @@ export interface TierPrice {
 }
 
 export interface CandidateTier {
-  id: 'free' | 'lite' | 'pro' | 'max'
+  id: 'free' | 'starter' | 'lite' | 'pro' | 'max'
   name: string
   tagline: string
   description: string
-  features: string[]
   inr: TierPrice
   usd: TierPrice
+  /** Credits a month. India and other lower-income countries get `india`, everyone else `world`. */
+  credits: { india: number; world: number }
 }
+
+/** Quarterly is 20% off: monthly x 2.4 for three months. Credits still arrive one month at a time. */
+const QUARTERLY_DISCOUNT_PERCENT = 20
 
 export const CANDIDATE_TIERS: CandidateTier[] = [
   {
     id: 'free',
     name: 'Free',
-    tagline: 'Get visible to top recruiters for free',
-    description: 'Join the talent network',
-    features: [
-      'Resume and cover letter builders',
-      'Job Tracker and profile optimization',
-      'AI Auto Apply, 2 applications in total, and a trial of the AI tools',
-    ],
+    tagline: 'Try every tool once, free',
+    description: 'Try NextHire',
     inr: { monthly: 0, quarterly: 0, quarterlyTotal: 0 },
     usd: { monthly: 0, quarterly: 0, quarterlyTotal: 0 },
+    credits: { india: 0, world: 0 },
+  },
+  {
+    id: 'starter',
+    name: 'Starter',
+    tagline: 'Every tool, for a light job search',
+    description: 'Start your search',
+    inr: { monthly: 499, quarterly: 399, quarterlyTotal: 1198 },
+    usd: { monthly: 9.99, quarterly: 7.99, quarterlyTotal: 23.98 },
+    credits: { india: 200, world: 400 },
   },
   {
     id: 'lite',
     name: 'Lite',
-    tagline: 'Let AI apply to jobs for you',
+    tagline: 'Every tool, for an active job search',
     description: 'Speed up your job search',
-    features: [
-      'AI Auto Apply, 400 applications a month',
-      'Optimize your portals for better visibility',
-      '2 hours of AI Interview Coach',
-    ],
-    inr: { monthly: 1850, quarterly: 1665, quarterlyTotal: 4995 },
-    usd: { monthly: 19.99, quarterly: 17.99, quarterlyTotal: 53.97 },
+    inr: { monthly: 999, quarterly: 799, quarterlyTotal: 2398 },
+    usd: { monthly: 19.99, quarterly: 15.99, quarterlyTotal: 47.98 },
+    credits: { india: 800, world: 1600 },
   },
   {
     id: 'pro',
     name: 'Pro',
-    tagline: 'AI helps you clear your interviews',
-    description: 'Master every job interview',
-    features: [
-      'Real-time AI Interview Coach, 30 hours a month',
-      'AI Auto Apply, 1,000 applications a month',
-      'Direct recruiter InMails, 100 a month',
-    ],
-    inr: { monthly: 4500, quarterly: 4050, quarterlyTotal: 12150 },
-    usd: { monthly: 49.99, quarterly: 44.99, quarterlyTotal: 134.97 },
+    tagline: 'Every tool, with room for interviews',
+    description: 'Apply, reach out and prepare',
+    inr: { monthly: 3999, quarterly: 3199, quarterlyTotal: 9598 },
+    usd: { monthly: 49.99, quarterly: 39.99, quarterlyTotal: 119.98 },
+    credits: { india: 5000, world: 7000 },
   },
   {
     id: 'max',
     name: 'Max',
-    tagline: 'AI finds and messages companies for you',
-    description: 'Put everything on autopilot',
-    features: [
-      'Autonomous AI Outreach Agent',
-      'Exclusive access to hidden job markets',
-      'AI Auto Apply 1,000 a month, Interview Coach 30 hours a month',
-    ],
-    inr: { monthly: 12000, quarterly: 10800, quarterlyTotal: 32400 },
-    usd: { monthly: 349.99, quarterly: 314.99, quarterlyTotal: 944.97 },
+    tagline: 'Every tool, with the most credits',
+    description: 'Put your search on autopilot',
+    inr: { monthly: 4999, quarterly: 3999, quarterlyTotal: 11998 },
+    usd: { monthly: 99.99, quarterly: 79.99, quarterlyTotal: 239.98 },
+    credits: { india: 10000, world: 18000 },
   },
 ]
+
+export const PAID_TIERS = CANDIDATE_TIERS.filter(t => t.id !== 'free')
+
+export const QUARTERLY_SAVING = `Save ${QUARTERLY_DISCOUNT_PERCENT}%`
+
+/** Credits each action costs. Must match the app's credit prices. */
+export const CREDIT_PRICES = {
+  autoApply: 4,      // per application
+  outreach: 8,       // per email sent
+  aiTool: 1,         // per use
+  coachVoicePerMinute: 13,
+}
+
+/** Plan credits last this many days; top up credits last longer. */
+export const PLAN_CREDIT_DAYS = 30
+export const TOPUP_CREDIT_DAYS = 90
+
+/** The Free plan, once per person and never refilled. */
+export const FREE_PLAN = {
+  applications: 3,
+  outreachEmails: 3,
+  resumes: 1,
+  coverLetters: 1,
+}
+
+export function tierCredits(tier: Pick<CandidateTier, 'credits'>, region: Region): number {
+  return region === 'US' ? tier.credits.world : tier.credits.india
+}
+
+/** Interview Coach voice time a number of credits buys, in plain words. */
+export function coachTimeFor(credits: number): string {
+  const minutes = Math.floor(credits / CREDIT_PRICES.coachVoicePerMinute)
+  if (minutes < 120) return `${minutes} minutes`
+  return `about ${Math.floor(minutes / 60)} hours`
+}
+
+/** Feature lines for a plan card, in the visitor's band. */
+export function planFeatures(tier: CandidateTier, region: Region): string[] {
+  if (tier.id === 'free') {
+    return [
+      `${FREE_PLAN.applications} Auto Apply applications and ${FREE_PLAN.outreachEmails} Outreach emails`,
+      `${FREE_PLAN.resumes} résumé, ${FREE_PLAN.coverLetters} cover letter and a short Interview Coach trial`,
+      'Once per person. Job search and Job Tracker stay free',
+    ]
+  }
+  const credits = tierCredits(tier, region)
+  return [
+    `${credits.toLocaleString('en-US')} credits a month`,
+    `About ${Math.floor(credits / CREDIT_PRICES.autoApply).toLocaleString('en-US')} applications, or any mix of tools`,
+    'Every tool: Auto Apply, Outreach, Interview Coach and AI tools',
+  ]
+}
 
 export const CHECKOUT_URL = 'https://app.nexthireconsulting.com'
 
@@ -100,9 +149,12 @@ export const LOWER_INCOME_COUNTRIES = new Set([
   'PK', 'PS', 'SB', 'SN', 'ST', 'SZ', 'TG', 'TJ', 'TL', 'TN', 'TZ', 'UZ', 'VU', 'ZM', 'ZW',
 ])
 
-export function regionFor(countryCode: string | null | undefined): Region {
+/** `band` is the app's own answer (LOWER_INCOME or STANDARD); the local list is the fallback. */
+export function regionFor(countryCode: string | null | undefined, band?: string | null): Region {
   const cc = (countryCode ?? '').toUpperCase()
   if (cc === 'IN') return 'IN'
+  if (band === 'LOWER_INCOME') return 'LOWER_INCOME'
+  if (band === 'STANDARD') return 'US'
   return LOWER_INCOME_COUNTRIES.has(cc) ? 'LOWER_INCOME' : 'US'
 }
 
@@ -111,10 +163,11 @@ const inrToUsd = (inr: number) => Math.round((inr * 100) / INR_PER_USD) / 100
 export function tierPrice(tier: Pick<CandidateTier, 'inr' | 'usd'>, region: Region): TierPrice {
   if (region === 'IN') return tier.inr
   if (region === 'LOWER_INCOME') {
+    const quarterlyTotal = inrToUsd(tier.inr.quarterlyTotal)
     return {
       monthly: inrToUsd(tier.inr.monthly),
-      quarterly: inrToUsd(tier.inr.quarterly),
-      quarterlyTotal: inrToUsd(tier.inr.quarterlyTotal),
+      quarterly: Math.round((quarterlyTotal * 100) / 3) / 100,
+      quarterlyTotal,
     }
   }
   return tier.usd

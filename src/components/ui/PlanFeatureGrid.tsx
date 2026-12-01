@@ -32,25 +32,10 @@ function equalGrid(cols: number, rows: number): TileLayout[] {
   return tiles
 }
 
-function proGrid(): TileLayout[] {
-  const cw = (100 - 2 * GAP) / 3
-  const ch = (100 - 2 * GAP) / 3
-  const step = cw + GAP
-  return [
-    { x: 0, y: 0, w: cw * 2 + GAP, h: ch },
-    { x: step * 2, y: 0, w: cw, h: ch },
-    { x: 0, y: ch + GAP, w: cw, h: ch },
-    { x: step, y: ch + GAP, w: cw, h: ch },
-    { x: step * 2, y: ch + GAP, w: cw, h: ch },
-    { x: 0, y: (ch + GAP) * 2, w: cw, h: ch },
-    { x: step, y: (ch + GAP) * 2, w: cw * 2 + GAP, h: ch },
-  ]
-}
-
 const GRIDS: Record<PlanTier, TileLayout[]> = {
   max: equalGrid(3, 3),
-  pro: proGrid(),
-  lite: equalGrid(2, 3),
+  pro: equalGrid(3, 3),
+  lite: equalGrid(3, 3),
 }
 
 const ALL_FEATURES: Feature[] = [
@@ -58,17 +43,18 @@ const ALL_FEATURES: Feature[] = [
   { id: 'f2', title: 'Resume Builder', desc: 'AI builds and continuously optimizes your resume for ATS systems, tailoring keywords and formatting to each job description automatically.' },
   { id: 'f3', title: 'Job Tracker', desc: 'Track every application, interview stage, and follow-up in one clean dashboard. Know exactly where you stand with every company.' },
   { id: 'f4', title: 'AI Interview Coach', desc: 'Get real-time AI support during live interviews. It listens to questions as they are asked and helps you respond with relevant answers.' },
-  { id: 'f5', title: 'Recruiter InMail', desc: 'Message hiring managers directly with personalized outreach and improve your chances of getting noticed.' },
+  { id: 'f5', title: 'AI Cover Letters', desc: 'Write or rewrite a cover letter for each job from your résumé and the job description.' },
   { id: 'f6', title: 'Job Portal Optimization', desc: 'Optimize your profiles on LinkedIn, Indeed, Naukri, and other job platforms to get seen by more recruiters.' },
   { id: 'f7', title: 'AI Outreach Agent', desc: 'Our AI finds companies that are hiring and sends personalized emails from your email, helping you reach hiring teams directly.' },
   { id: 'f8', title: 'AI Interviewer', desc: 'Practice with AI interview rounds and get feedback on your answers, so you know what to improve before the real thing.' },
   { id: 'f9', title: 'Career Page Jobs', desc: 'We bring openings directly from company career pages and ATS systems, giving you access to many more roles.' },
 ]
 
+// Every plan unlocks every tool; plans differ only by credits.
 const PLAN_FEATURES: Record<PlanTier, Feature[]> = {
   max: ALL_FEATURES,
-  pro: [ALL_FEATURES[0], ALL_FEATURES[1], ALL_FEATURES[2], ALL_FEATURES[3], ALL_FEATURES[4], ALL_FEATURES[5], ALL_FEATURES[8]],
-  lite: [ALL_FEATURES[0], ALL_FEATURES[1], ALL_FEATURES[2], ALL_FEATURES[4], ALL_FEATURES[5], ALL_FEATURES[8]],
+  pro: ALL_FEATURES,
+  lite: ALL_FEATURES,
 }
 
 const IMAGES: Record<PlanTier, string> = {

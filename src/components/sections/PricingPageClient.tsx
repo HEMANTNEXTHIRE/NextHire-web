@@ -6,7 +6,10 @@ import { FONT, WEIGHT } from '@/constants/typography'
 import AccordionFaq from '@/components/ui/AccordionFaq'
 import PricingPlanTabs from '@/components/sections/PricingPlanTabs'
 import WithWithoutSection from '@/components/sections/WithWithoutSection'
-import { CANDIDATE_TIERS, CHECKOUT_URL, COUNTRY_URL, regionFor, tierPrice, type Region } from '@/lib/pricing'
+import {
+  CANDIDATE_TIERS, PAID_TIERS, CHECKOUT_URL, COUNTRY_URL, CREDIT_PRICES, QUARTERLY_SAVING,
+  coachTimeFor, planFeatures, regionFor, tierCredits, tierPrice, type Region,
+} from '@/lib/pricing'
 import { PRICING_FAQS_CANDIDATES } from '@/constants/pricingFaqs'
 
 
@@ -31,7 +34,7 @@ type PricingTab = 'candidates' | 'companies'
 type BillingCycle = 'monthly' | 'quarterly'
 
 /* ── Plan data — sourced from src/lib/pricing.ts (single source of truth) ── */
-const CANDIDATE_PLANS_BASE = CANDIDATE_TIERS.map(t => ({
+const candidatePlans = (region: Region) => CANDIDATE_TIERS.map(t => ({
   id: t.id,
   name: t.name,
   badge: null as string | null,
@@ -41,10 +44,10 @@ const CANDIDATE_PLANS_BASE = CANDIDATE_TIERS.map(t => ({
   ctaHref: CHECKOUT_URL,
   description: t.description,
   tagline: t.tagline,
-  icon: t.id === 'free' ? '🔓' : t.id === 'lite' ? '⚡' : t.id === 'pro' ? '🚀' : '🔥',
+  icon: t.id === 'free' ? '🔓' : t.id === 'starter' ? '🌱' : t.id === 'lite' ? '⚡' : t.id === 'pro' ? '🚀' : '🔥',
   inr: t.inr,
   usd: t.usd,
-  features: t.features.map(label => ({ label, included: true })),
+  features: planFeatures(t, region).map(label => ({ label, included: true })),
 }))
 
 const COMPANY_PLANS: {
@@ -55,7 +58,7 @@ const COMPANY_PLANS: {
 }[] = []
 
 /* ── Helpers ───────────────────────────────────────────────────── */
-type PlanBase = typeof CANDIDATE_PLANS_BASE[number]
+type PlanBase = ReturnType<typeof candidatePlans>[number]
 
 function priceFmt(plan: PlanBase, cycle: BillingCycle, region: Region) {
   const isIndia = region === 'IN'
@@ -65,14 +68,12 @@ function priceFmt(plan: PlanBase, cycle: BillingCycle, region: Region) {
   if (cycle === 'quarterly') {
     const q = isIndia ? tier.quarterly.toLocaleString('en-IN') : tier.quarterly.toFixed(2)
     const t = isIndia ? tier.quarterlyTotal.toLocaleString('en-IN') : tier.quarterlyTotal.toFixed(2)
-    return { display: `${sym}${q}`, sub: '/mo · billed quarterly', note: `${sym}${t} billed quarterly` }
+    return { display: `${sym}${q}`, sub: '/mo · billed quarterly', note: `${sym}${t} every 3 months, credits arrive monthly` }
   }
   const m = isIndia ? tier.monthly.toLocaleString('en-IN') : tier.monthly.toFixed(2)
   return { display: `${sym}${m}`, sub: '/mo · billed monthly', note: ' ' }
 }
 
-/* Flatten base plans for PricingPlanTabs (it only needs non-price fields) */
-const CANDIDATE_PLANS = CANDIDATE_PLANS_BASE.map(p => ({ ...p, monthly: p.usd.monthly }))
 
 /* ── Hero palette ──────────────────────────────────────────────── */
 const HOME = {
@@ -83,6 +84,35 @@ const HOME = {
   muted: '#9ca3af',
   hairline: '#e5e7eb',
 }
+
+/* ── What credits buy ──────────────────────────────────────────── */
+const CREDIT_ROWS = [
+  {
+    label: 'Auto Apply',
+    cost: `${CREDIT_PRICES.autoApply} credits an application`,
+    note: 'Charged when the application is submitted, or when it stops because it needs details only you have. Failed, closed and cancelled runs are free.',
+  },
+  {
+    label: 'Outreach',
+    cost: `${CREDIT_PRICES.outreach} credits an email`,
+    note: 'Given back if the email bounces.',
+  },
+  {
+    label: 'AI tools',
+    cost: `${CREDIT_PRICES.aiTool} credit a use`,
+    note: 'Résumé tailoring, building, matching and fixes, cover letters, and LinkedIn or Naukri profile analysis.',
+  },
+  {
+    label: 'Interview Coach',
+    cost: 'Priced by use',
+    note: `Voice is ${CREDIT_PRICES.coachVoicePerMinute} credits a minute; AI answers are priced by length and model (Luna cheapest, Opus most).`,
+  },
+  {
+    label: 'Always free',
+    cost: '0 credits',
+    note: 'Onboarding, job search, application status checks and help chat.',
+  },
+]
 
 /* ── Panel constants — used by ROI / table sections below ─────── */
 
@@ -97,7 +127,10 @@ const STYLES = `
   .nh-plans-grid-4 { grid-template-columns: repeat(2, 1fr); gap: 16px; }
 }
 @media (min-width: 1024px) {
-  .nh-plans-grid-4 { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .nh-plans-grid-4 { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+}
+@media (min-width: 1280px) {
+  .nh-plans-grid-4 { grid-template-columns: repeat(5, 1fr); gap: 16px; }
 }
 .nh-plans-grid-2 {
   display: grid;
@@ -148,6 +181,23 @@ const CARD_THEMES: Record<string, {
     labelColor: '#9ca3af',
     featureColor: 'rgba(19,33,40,0.62)',
     checkColor: '#5fa89e',
+  },
+  starter: {
+    bg: '#f4faf7',
+    border: '1px solid rgba(46,125,79,0.22)',
+    badgeBg: 'rgba(46,125,79,0.10)',
+    badgeColor: '#2e7d4f',
+    nameColor: '#132128',
+    descColor: '#4b5563',
+    priceColor: '#132128',
+    priceMuted: '#6b7280',
+    ctaBg: 'transparent',
+    ctaColor: '#132128',
+    ctaBorder: '1.5px solid rgba(19,33,40,0.28)',
+    divider: 'rgba(19,33,40,0.10)',
+    labelColor: '#6b7280',
+    featureColor: 'rgba(19,33,40,0.68)',
+    checkColor: '#338632',
   },
   lite: {
     bg: '#e8f5ee',
@@ -209,12 +259,13 @@ export default function PricingPageClient() {
   const tab: PricingTab = 'candidates'
   const [cycle, setCycle] = useState<BillingCycle>('monthly')
   const [region, setRegion] = useState<Region>('US')
+  const plans = candidatePlans(region)
 
   useEffect(() => {
     // The app's backend looks the visitor up on IPinfo, the same as checkout does.
     fetch(COUNTRY_URL)
       .then(r => r.json())
-      .then((d: { country?: string }) => setRegion(regionFor(d.country)))
+      .then((d: { country?: string; band?: string }) => setRegion(regionFor(d.country, d.band)))
       .catch(() => {/* default USD */})
   }, [])
 
@@ -293,7 +344,7 @@ export default function PricingPageClient() {
                       letterSpacing: '0px',
                       transition: 'background 0.18s ease, color 0.18s ease',
                     }}>
-                      Save 10%
+                      {QUARTERLY_SAVING}
                     </span>
                   )}
                 </button>
@@ -312,7 +363,7 @@ export default function PricingPageClient() {
             <div>
               <h3 className="nh-plans-section-label"></h3>
               <div className="nh-plans-grid-4">
-                {CANDIDATE_PLANS_BASE.map(plan => {
+                {plans.map(plan => {
                   const p = priceFmt(plan, cycle, region)
                   const t = CARD_THEMES[plan.id] ?? CARD_THEMES.free
                   return (
@@ -615,13 +666,13 @@ export default function PricingPageClient() {
       <WithWithoutSection />
 
       {/* ══════════════════════════════════════════════════════
-          PLAN TABS — Free → Lite → Pro → Max accordion
+          PLAN TABS — Free → Starter → Lite → Pro → Max accordion
       ══════════════════════════════════════════════════════ */}
       {tab === 'candidates' && (
         <section style={{ background: '#ffffff', padding: '80px 0 48px' }}>
           <div className="nh-container">
             <PricingPlanTabs
-              plans={CANDIDATE_PLANS}
+              plans={plans.map(p => ({ ...p, monthly: p.usd.monthly }))}
               cycle={cycle}
             />
           </div>
@@ -629,115 +680,87 @@ export default function PricingPageClient() {
       )}
 
       {/* ══════════════════════════════════════════════════════
-          COMPARISON TABLE — candidates
+          WHAT CREDITS BUY + ABOUT HOW MUCH EACH PLAN DOES
       ══════════════════════════════════════════════════════ */}
       {tab === 'candidates' && (
         <section id="pricing-included" style={{ background: '#fbfaf4', padding: '32px 0 90px' }}>
           <div className="ct-scroll-wrap">
             <div className="ct-table" style={{ maxWidth: 1320, margin: '0 auto', padding: '0 30px' }}>
 
-              {/* ── Sticky header: heading left + plan cols right ── */}
+              {/* ── What credits buy ── */}
               <div className="ct-row" style={{ display: 'flex', flexFlow: 'row', alignItems: 'flex-end', gap: 22, paddingBottom: 20 }}>
-
-                {/* Heading */}
                 <div className="ct-row-label" style={{ flex: '2 0 0' }}>
                   <h2 style={{ fontFamily: "'Droid Serif', Georgia, serif", fontSize: 'clamp(22px, 2.8vw, 38px)', fontWeight: 400, color: '#091717', letterSpacing: '-0.042em', lineHeight: 1.15, margin: 0 }}>
-                    Features
+                    What credits buy
                   </h2>
                 </div>
-
-                {/* Plan columns */}
-                <div className="ct-row-values" style={{ flex: '4 0 0', display: 'flex', flexFlow: 'row', gap: 12, alignItems: 'flex-end' }}>
-
-                  {/* Free */}
-                  <div className="ct-plan-col" style={{ flex: '1 0 0', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 22 }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-                      <span className="ct-plan-name" style={{ fontFamily: "'Inter',system-ui,sans-serif", fontSize: 'clamp(16px,1.8vw,22px)', fontWeight: 400, color: '#091717', letterSpacing: '-0.027em', lineHeight: 1.2 }}>Free</span>
-                    </div>
-                    <a className="ct-plan-cta" href="https://app.nexthireconsulting.com" style={{ display: 'block', width: '80%', padding: '10px 0', borderRadius: 8, fontSize: 15, fontWeight: 500, letterSpacing: '-0.013em', textDecoration: 'none', textAlign: 'center', background: 'transparent', color: '#091717', border: '1.5px solid rgba(9,23,23,0.28)', transition: 'opacity 0.15s' }}>Get started</a>
-                  </div>
-
-                  {/* Lite */}
-                  <div className="ct-plan-col" style={{ flex: '1 0 0', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 22 }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-                      <span className="ct-plan-name" style={{ fontFamily: "'Inter',system-ui,sans-serif", fontSize: 'clamp(16px,1.8vw,22px)', fontWeight: 400, color: '#091717', letterSpacing: '-0.027em', lineHeight: 1.2 }}>Lite</span>
-                    </div>
-                    <a className="ct-plan-cta" href="https://app.nexthireconsulting.com" style={{ display: 'block', width: '80%', padding: '10px 0', borderRadius: 8, fontSize: 15, fontWeight: 500, letterSpacing: '-0.013em', textDecoration: 'none', textAlign: 'center', background: 'transparent', color: '#091717', border: '1.5px solid rgba(9,23,23,0.28)', transition: 'opacity 0.15s' }}>Start Lite</a>
-                  </div>
-
-                  {/* Pro — BEST VALUE */}
-                  <div className="ct-plan-col" style={{ flex: '1 0 0', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 22 }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-                      <span className="ct-plan-name" style={{ fontFamily: "'Inter',system-ui,sans-serif", fontSize: 'clamp(16px,1.8vw,22px)', fontWeight: 400, color: '#091717', letterSpacing: '-0.027em', lineHeight: 1.2 }}>Pro</span>
-                    </div>
-                    <a className="ct-plan-cta" href="https://app.nexthireconsulting.com" style={{ display: 'block', width: '80%', padding: '10px 0', borderRadius: 8, fontSize: 15, fontWeight: 500, letterSpacing: '-0.013em', textDecoration: 'none', textAlign: 'center', background: '#338632', color: '#fbfaf4', border: 'none', transition: 'opacity 0.15s' }}>Start Pro</a>
-                  </div>
-
-                  {/* Max */}
-                  <div className="ct-plan-col" style={{ flex: '1 0 0', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 22 }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-                      <span className="ct-plan-name" style={{ fontFamily: "'Inter',system-ui,sans-serif", fontSize: 'clamp(16px,1.8vw,22px)', fontWeight: 400, color: '#091717', letterSpacing: '-0.027em', lineHeight: 1.2 }}>Max</span>
-                    </div>
-                    <a className="ct-plan-cta" href="https://app.nexthireconsulting.com" style={{ display: 'block', width: '80%', padding: '10px 0', borderRadius: 8, fontSize: 15, fontWeight: 500, letterSpacing: '-0.013em', textDecoration: 'none', textAlign: 'center', background: '#091717', color: '#fbfaf4', border: 'none', transition: 'opacity 0.15s' }}>Start Max</a>
-                  </div>
-
+                <div className="ct-row-values" style={{ flex: '4 0 0' }}>
+                  <p style={{ margin: 0, fontSize: 15, color: '#3d5a56', lineHeight: 1.5 }}>
+                    Every plan unlocks every tool. Plans differ only in how many credits you get each month.
+                  </p>
                 </div>
               </div>
-
-              {/* ── Header divider — 2px, 30% opacity ── */}
-              <div style={{ height: 2, background: 'rgba(9,23,23,0.3)', marginBottom: 0 }} />
-
-              {/* ── Feature rows ── */}
-              {([
-                { label: 'Resume Builder',          vals: [{ v: true }, { v: true }, { v: true }, { v: true }] },
-                { label: 'Cover Letter',             vals: [{ v: false }, { v: true }, { v: true }, { v: true }] },
-                { label: 'Job Tracker',              vals: [{ v: true }, { v: true }, { v: true }, { v: true }] },
-                { label: 'Portal Optimization',      vals: [{ v: false }, { v: true }, { v: true }, { v: true }] },
-                { label: 'Interview Coach',          vals: [{ v: '20 min in total' }, { v: '2 hrs / mo' }, { v: '30 hrs / mo', note: 'AI listens & answers in real time' }, { v: '30 hrs / mo' }] },
-                { label: 'AI Auto Apply',            vals: [{ v: '2 in total' }, { v: '400 / mo' }, { v: '1,000 / mo' }, { v: '1,000 / mo' }] },
-                { label: 'Direct Recruiter InMail',  vals: [{ v: false }, { v: '20 / mo' }, { v: '100 / mo' }, { v: '300 / mo' }] },
-                { label: 'AI Outreach Agent',        vals: [{ v: false }, { v: false }, { v: false }, { v: '3,000 / mo', note: "Don't wait to be found" }] },
-              ] as Array<{ label: string; vals: Array<{ v: boolean | string; note?: string }> }>).map((row, rowIdx, arr) => (
+              <div style={{ height: 2, background: 'rgba(9,23,23,0.3)' }} />
+              {CREDIT_ROWS.map((row, rowIdx, arr) => (
                 <div key={row.label}>
                   <div className="ct-row" style={{ display: 'flex', flexFlow: 'row', gap: 22, padding: '22px 0', alignItems: 'stretch' }}>
-
-                    {/* Feature label */}
                     <div className="ct-row-label" style={{ flex: '2 0 0', display: 'flex', alignItems: 'center' }}>
                       <span style={{ fontFamily: "'Inter',system-ui,sans-serif", fontSize: 'clamp(14px,1.5vw,18px)', fontWeight: WEIGHT.medium, color: '#091717', letterSpacing: '-0.038em', lineHeight: 1.4 }}>{row.label}</span>
                     </div>
+                    <div className="ct-row-values" style={{ flex: '4 0 0', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 4, minHeight: 52 }}>
+                      <span style={{ fontFamily: "'Inter',system-ui,sans-serif", fontSize: 'clamp(13px,1.4vw,16px)', fontWeight: WEIGHT.semi, color: P.accentD, letterSpacing: '-0.025em', lineHeight: 1.4 }}>{row.cost}</span>
+                      <span style={{ fontSize: 13, color: '#7a9a96', lineHeight: 1.5 }}>{row.note}</span>
+                    </div>
+                  </div>
+                  {rowIdx < arr.length - 1 && <div style={{ height: 2, background: 'rgba(9,23,23,0.1)' }} />}
+                </div>
+              ))}
 
-                    {/* Value cells */}
+              {/* ── About how much each plan does ── */}
+              <div className="ct-row" style={{ display: 'flex', flexFlow: 'row', alignItems: 'flex-end', gap: 22, padding: '72px 0 20px' }}>
+                <div className="ct-row-label" style={{ flex: '2 0 0' }}>
+                  <h2 style={{ fontFamily: "'Droid Serif', Georgia, serif", fontSize: 'clamp(22px, 2.8vw, 38px)', fontWeight: 400, color: '#091717', letterSpacing: '-0.042em', lineHeight: 1.15, margin: 0 }}>
+                    About how much each plan does
+                  </h2>
+                </div>
+                <div className="ct-row-values" style={{ flex: '4 0 0', display: 'flex', flexFlow: 'row', gap: 12, alignItems: 'flex-end' }}>
+                  {PAID_TIERS.map(tier => (
+                    <div key={tier.id} className="ct-plan-col" style={{ flex: '1 0 0', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 22 }}>
+                      <span className="ct-plan-name" style={{ fontFamily: "'Inter',system-ui,sans-serif", fontSize: 'clamp(16px,1.8vw,22px)', fontWeight: 400, color: '#091717', letterSpacing: '-0.027em', lineHeight: 1.2 }}>{tier.name}</span>
+                      <a className="ct-plan-cta" href={CHECKOUT_URL} style={{ display: 'block', width: '80%', padding: '10px 0', borderRadius: 8, fontSize: 15, fontWeight: 500, letterSpacing: '-0.013em', textDecoration: 'none', textAlign: 'center', background: tier.id === 'pro' ? '#338632' : tier.id === 'max' ? '#091717' : 'transparent', color: tier.id === 'pro' || tier.id === 'max' ? '#fbfaf4' : '#091717', border: tier.id === 'pro' || tier.id === 'max' ? 'none' : '1.5px solid rgba(9,23,23,0.28)', transition: 'opacity 0.15s' }}>Start {tier.name}</a>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div style={{ height: 2, background: 'rgba(9,23,23,0.3)' }} />
+              {([
+                { label: 'Credits a month', value: (c: number) => c.toLocaleString('en-US') },
+                { label: 'Auto Apply applications', value: (c: number) => Math.floor(c / CREDIT_PRICES.autoApply).toLocaleString('en-US') },
+                { label: 'Outreach emails', value: (c: number) => Math.floor(c / CREDIT_PRICES.outreach).toLocaleString('en-US') },
+                { label: 'Interview Coach voice', value: (c: number) => coachTimeFor(c) },
+              ]).map((row, rowIdx, arr) => (
+                <div key={row.label}>
+                  <div className="ct-row" style={{ display: 'flex', flexFlow: 'row', gap: 22, padding: '22px 0', alignItems: 'stretch' }}>
+                    <div className="ct-row-label" style={{ flex: '2 0 0', display: 'flex', alignItems: 'center' }}>
+                      <span style={{ fontFamily: "'Inter',system-ui,sans-serif", fontSize: 'clamp(14px,1.5vw,18px)', fontWeight: WEIGHT.medium, color: '#091717', letterSpacing: '-0.038em', lineHeight: 1.4 }}>{row.label}</span>
+                    </div>
                     <div className="ct-row-values" style={{ flex: '4 0 0', display: 'flex', flexFlow: 'row', gap: 10, alignItems: 'stretch' }}>
-                      {[0, 1, 2, 3].map((colIdx) => {
-                        const cell = row.vals[colIdx]
-                        const isPro = colIdx === 2
+                      {PAID_TIERS.map(tier => {
+                        const isPro = tier.id === 'pro'
                         return (
-                          <div key={colIdx} style={{ flex: '1 0 0', display: 'flex', flexFlow: 'row', gap: 12, alignItems: 'center', justifyContent: 'center', minHeight: 52 }}>
-                            {cell.v === true ? (
-                              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                                <circle cx="14" cy="14" r="14" fill={isPro ? '#338632' : '#1FB8CD'} />
-                                <path d="M8 14.5l4.5 4.5 7.5-9" stroke="#FBFAF4" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                              </svg>
-                            ) : cell.v === false ? (
-                              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                                <circle cx="14" cy="14" r="14" fill="#091717" fillOpacity=".1" />
-                                <path d="M9.5 9.5l9 9M18.5 9.5l-9 9" stroke="#FBFAF4" strokeWidth="1.75" strokeLinecap="round" />
-                              </svg>
-                            ) : (
-                              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3 }}>
-                                <span style={{ fontFamily: "'Inter',system-ui,sans-serif", fontSize: 'clamp(13px,1.4vw,16px)', fontWeight: isPro ? WEIGHT.semi : 300, color: isPro ? P.accentD : '#3d5a56', letterSpacing: '-0.025em', lineHeight: 1.4, textAlign: 'center' }}>{cell.v as string}</span>
-                                {cell.note && <span style={{ fontSize: 10, color: isPro ? P.accentD : '#7a9a96', lineHeight: 1.4, maxWidth: 110, textAlign: 'center', fontStyle: 'italic' }}>{cell.note}</span>}
-                              </div>
-                            )}
+                          <div key={tier.id} style={{ flex: '1 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 52 }}>
+                            <span style={{ fontFamily: "'Inter',system-ui,sans-serif", fontSize: 'clamp(13px,1.4vw,16px)', fontWeight: isPro ? WEIGHT.semi : 300, color: isPro ? P.accentD : '#3d5a56', letterSpacing: '-0.025em', lineHeight: 1.4, textAlign: 'center' }}>{row.value(tierCredits(tier, region))}</span>
                           </div>
                         )
                       })}
                     </div>
                   </div>
-                  {/* Row divider — 2px, 10% opacity */}
                   {rowIdx < arr.length - 1 && <div style={{ height: 2, background: 'rgba(9,23,23,0.1)' }} />}
                 </div>
               ))}
+              <p style={{ margin: '20px 0 0', fontSize: 13, color: '#7a9a96', lineHeight: 1.5 }}>
+                Each line is what a whole month of credits buys on one tool. Most people use a mix, so the credits are shared across all of them.
+              </p>
 
             </div>
           </div>

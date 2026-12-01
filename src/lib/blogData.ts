@@ -463,7 +463,7 @@ export const blogPosts: BlogPost[] = [
       <p>Your email can also be forwarded easily. If the hiring manager you reached is not the right contact but wants to pass you along to someone who is, they can forward your message in five seconds. That kind of warm handoff happens far more often than most candidates realize, and it bypasses the application queue entirely.</p>
 
       <h2>What Scale Makes Possible</h2>
-      <p>Candidates using the AI Outbound Agent on NextHire's Max plan reach up to 3,000 personalized contacts per month across their target companies. That kind of reach, combined with genuine personalization and direct email delivery, creates a consistent pipeline of real conversations. The goal is not to blast everyone. It is to have enough relevant, specific outreach happening simultaneously that you are regularly getting into early conversations with decision-makers at the companies you actually want to work at.</p>
+      <p>Every NextHire plan includes the AI Outreach Agent, and each email it sends costs 8 credits. On the Max plan that is up to 2,250 personalized emails a month outside India, or 1,250 in India, if you spend all your credits on outreach. That kind of reach, combined with genuine personalization and direct email delivery, creates a consistent pipeline of real conversations. The goal is not to blast everyone. It is to have enough relevant, specific outreach happening simultaneously that you are regularly getting into early conversations with decision-makers at the companies you actually want to work at.</p>
     `,
   },
   {
@@ -508,26 +508,26 @@ export const blogPosts: BlogPost[] = [
     content: `
       <h2>Not Every Job Search Looks the Same</h2>
       <p>Someone who just graduated and is looking for their first full-time role needs different tools than a senior engineer who wants to make a targeted move into a specific type of company. Someone urgently between jobs has different priorities than someone who is comfortably employed and exploring options quietly on the side.</p>
-      <p>NextHire's plans were designed around this reality. Each tier gives you a different combination of tools depending on where you are and what kind of results you need right now.</p>
+      <p>NextHire's plans were designed around this reality. Every plan unlocks every tool: Auto Apply, the AI Outreach Agent, Interview Coach and the AI résumé and cover letter tools. Plans differ only in how many credits you get each month, so you pick the plan that matches how much you want done.</p>
 
       <h2>Starting with Free</h2>
-      <p>The Free plan is not just a demo or a teaser. It gives you access to the Resume Builder, Job Tracker, and profile optimization tools, plus the ability to try AI features before committing to a paid tier. If you are in the early stages of your search and want to build a strong foundation before going into active applications, Free is a legitimate starting point with real value.</p>
-      <p>You can get your resume in shape, understand how ATS scoring works for your background, and get a feel for how the platform works before deciding whether to add velocity with a paid plan. Many candidates spend a week on Free and then upgrade once they are ready to move into active mode.</p>
+      <p>The Free plan lets you try every tool once. You get 3 Auto Apply applications, 3 Outreach emails, a short Interview Coach trial, 1 résumé and 1 cover letter, once per person. Job search and the Job Tracker never use credits, so you can keep using them for as long as you like.</p>
+      <p>You can get your résumé in shape, see how Auto Apply and Outreach work for your background, and get a feel for the platform before deciding whether to add a paid plan. Many candidates start on Free and upgrade once they are ready to move into active mode.</p>
 
-      <h2>Lite for the Active Job Seeker</h2>
-      <p>If you are actively searching and want to move faster, Lite is where most candidates start. The main unlock is AI Auto Apply, with 400 applications a month. Instead of manually applying one by one, the system submits tailored applications on your behalf at scale, so you are consistently in the early applicant wave without spending hours a day doing it yourself.</p>
-      <p>You also get Job Portal Optimization to increase inbound recruiter interest, and initial Interview Coaching to sharpen your preparation for the conversations that result. Lite is ideal for candidates applying to a high volume of roles who want to stop being late to every posting.</p>
+      <h2>Starter and Lite for the Active Job Seeker</h2>
+      <p>If you are actively searching and want to move faster, Starter or Lite is where most candidates begin. An Auto Apply application costs 4 credits, so Lite's 800 credits a month in India cover about 200 applications, and its 1,600 credits elsewhere cover about 400. Instead of applying one by one, the system submits tailored applications on your behalf, so you are consistently in the early applicant wave without spending hours a day doing it yourself.</p>
+      <p>The same credits also pay for the other tools. Each AI tool use, such as tailoring a résumé or writing a cover letter, costs 1 credit, so you can mix applications with outreach and interview practice in any way that suits your search.</p>
 
       <h2>Pro for the Candidates Who Need Every Advantage</h2>
-      <p>The Pro plan adds real-time AI Interview Coaching during live interviews, which is the feature that most directly changes how candidates perform when it actually counts. It also expands AI Auto Apply to cover all major platforms, not just company career pages, and adds direct recruiter InMails so you have an outbound channel alongside your automated applications.</p>
-      <p>Pro is for candidates who are serious about a specific target company or role type and want to bring every available tool to the process. The interview coaching alone tends to pay for the plan several times over once you start converting more interviews into offers.</p>
+      <p>Pro gives you many more credits: 5,000 a month in India and 7,000 elsewhere. That leaves real room for the AI Interview Coach during live interviews, which is the feature that most directly changes how candidates perform when it actually counts. Coach voice costs 13 credits a minute, and AI answers are priced by length and model.</p>
+      <p>Pro is for candidates who are serious about a specific target company or role type and want to bring every tool to the process at the same time: applications, outreach and interview coaching.</p>
 
       <h2>Max for Full Autopilot</h2>
-      <p>Max is built around the AI Outreach Agent, which is the most powerful tool in the NextHire suite. Instead of waiting for jobs to be publicly posted, the agent identifies companies that are likely hiring based on growth signals and reaches out to decision-makers directly from your email, before roles go live on any job board. You get up to 3,000 personalized outreach messages per month along with everything from the lower tiers.</p>
-      <p>Max is for candidates targeting senior or specialized roles where competition on job boards is steep but direct relationships matter most, or for anyone who wants the most comprehensive level of automation working simultaneously on all fronts.</p>
+      <p>Max has the most credits: 10,000 a month in India and 18,000 elsewhere. It suits candidates who lean on the AI Outreach Agent, which finds companies that are likely hiring and reaches out to the people who decide, directly from your email, before roles go live on any job board. Each Outreach email costs 8 credits.</p>
+      <p>Max is for candidates targeting senior or specialized roles where competition on job boards is steep but direct relationships matter most, or for anyone who wants every tool working at full volume.</p>
 
       <h2>The Simplest Way to Choose</h2>
-      <p>Ask yourself what the biggest bottleneck in your search is right now. If it is application volume and speed, Lite is your starting point. If it is converting interviews into offers, Pro's coaching changes that equation. If it is getting in front of decision-makers at specific companies before the competition finds out the role exists, Max gives you the infrastructure to make that happen consistently. And if you are just getting started and building your foundation, Free gives you the tools to do that before anything else.</p>
+      <p>Ask yourself how much you want NextHire to do each month. A light search fits Starter. A steady flow of applications fits Lite. Applications plus regular interview coaching fits Pro. Heavy outreach on top of everything else fits Max. And if you are just getting started, Free lets you try every tool before you pay for anything.</p>
     `,
   },
 ]

@@ -70,7 +70,7 @@ export const metadata: Metadata = {
   },
 }
 
-const liteUsd = tierPrice(CANDIDATE_TIERS.find(t => t.id === 'lite')!, 'US').monthly
+const starterUsd = tierPrice(CANDIDATE_TIERS.find(t => t.id === 'starter')!, 'US').monthly
 
 const softwareApplicationSchema = {
   '@context': 'https://schema.org',
@@ -87,7 +87,7 @@ const softwareApplicationSchema = {
     lowPrice: '0',
     highPrice: tierPrice(CANDIDATE_TIERS.find(t => t.id === 'max')!, 'US').monthly.toFixed(2),
     offerCount: CANDIDATE_TIERS.length,
-    description: `Free plan available. Paid plans from $${liteUsd.toFixed(2)}/month.`,
+    description: `Free plan available. Paid plans from $${starterUsd.toFixed(2)}/month.`,
   },
 }
 

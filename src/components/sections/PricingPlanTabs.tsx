@@ -235,8 +235,8 @@ function ProVisual() {
   return (
     <InfographicShell badges={[
       { icon: '🎯', title: 'Real-time coaching', sub: 'AI answers as you speak', style: { top: 10, left: 10 } },
-      { icon: '📬', title: '100 InMails/mo', sub: 'Direct to recruiters', style: { top: 10, right: 10 } },
-      { icon: '📈', title: '42% open rate', sub: 'vs 5% industry avg', style: { bottom: 10, right: 10 } },
+      { icon: '🎙', title: '13 credits a minute', sub: 'Interview Coach voice', style: { top: 10, right: 10 } },
+      { icon: '🧠', title: 'Pick your model', sub: 'Luna cheapest, Opus most', style: { bottom: 10, right: 10 } },
     ]}>
       <AppDots />
       <div style={{ fontSize: 11, fontWeight: 700, color: '#132128', marginBottom: 10, letterSpacing: '-0.2px' }}>
@@ -289,7 +289,7 @@ function MaxVisual() {
   return (
     <InfographicShell badges={[
       { icon: '🤖', title: 'Agent runs 24/7', sub: 'Zero manual effort', style: { top: 10, left: 10 } },
-      { icon: '✉️', title: '3,000 msgs/mo', sub: 'Personalised per contact', style: { top: 10, right: 10 } },
+      { icon: '✉️', title: '8 credits an email', sub: 'Given back if it bounces', style: { top: 10, right: 10 } },
       { icon: '📈', title: '31% reply rate', sub: 'vs 4% cold email avg', style: { bottom: 10, right: 10 } },
     ]}>
       <AppDots />
@@ -317,7 +317,7 @@ function MaxVisual() {
 
 function PlanVisual({ plan }: { plan: Plan }) {
   if (plan.id === 'free') return <FreeVisual />
-  if (plan.id === 'lite') return <LiteVisual />
+  if (plan.id === 'starter' || plan.id === 'lite') return <LiteVisual />
   if (plan.id === 'pro')  return <ProVisual />
   return <MaxVisual />
 }

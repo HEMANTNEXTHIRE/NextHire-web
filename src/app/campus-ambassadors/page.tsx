@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { FONT, WEIGHT } from '@/constants/typography'
+import { CANDIDATE_TIERS } from '@/lib/pricing'
 import CompensationSection from './CompensationSection'
 import PlansSection from './PlansSection'
 import ScriptSection from './ScriptSection'
@@ -75,7 +76,7 @@ const PILLARS: Pillar[] = [
     body: 'Walk students through the right plan for where they are in placements, and close the loop with the COLLEGE1000 coupon.',
     features: [
       'Explain how NextHire helps in live interviews',
-      'Walk students through Free, Lite, Pro, and Max',
+      'Walk students through Free, Starter, Lite, Pro and Max',
       'Apply the COLLEGE1000 coupon at checkout',
       'Track who signed up through your code',
     ],
@@ -191,7 +192,7 @@ function PillarMockupPromote({ accent }: { accent: string }) {
         </div>
 
         <div style={{ background: '#ffffff', border: `1px solid ${SAGE_BORDER}`, borderRadius: 14, padding: '14px 16px', fontSize: FONT.sm, color: DARK_PANEL, lineHeight: 1.65 }}>
-          Hey everyone, NextHire&apos;s AI Interview Coach is now live for placements. Use code <strong>COLLEGE1000</strong> for ₹1,000 off Pro and ₹3,000 off the quarterly plan. Link in comments.
+          Hey everyone, NextHire&apos;s AI Interview Coach is now live for placements. Use code <strong>COLLEGE1000</strong> for ₹1,000 off the Pro plan. Link in comments.
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
@@ -210,12 +211,12 @@ function PillarMockupPromote({ accent }: { accent: string }) {
 }
 
 function PillarMockupDriveSignups({ accent }: { accent: string }) {
-  const PLAN_ROWS = [
-    { name: 'Free', price: '₹0',     sub: 'forever',  selected: false },
-    { name: 'Lite', price: '₹1,850', sub: 'per month', selected: false },
-    { name: 'Pro',  price: '₹4,500', sub: 'per month', selected: true  },
-    { name: 'Max',  price: '₹12,000', sub: 'per month', selected: false },
-  ]
+  const PLAN_ROWS = CANDIDATE_TIERS.map(t => ({
+    name: t.name,
+    price: `₹${t.inr.monthly.toLocaleString('en-IN')}`,
+    sub: t.inr.monthly === 0 ? 'forever' : 'per month',
+    selected: t.id === 'pro',
+  }))
   return (
     <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column' }}>
       <div style={{ background: DARK_PANEL, padding: '15px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -768,7 +769,7 @@ export default function CampusAmbassadorsPage() {
                 Your coupon code
               </div>
               <p style={{ margin: '8px 0 0', color: '#ffffff', fontSize: FONT.base, lineHeight: 1.65 }}>
-                <strong>₹1,000 off</strong> the monthly Pro plan · <strong>₹3,000 off</strong> the quarterly Pro plan. Stacks with the standard 10% quarterly discount.
+                <strong>₹1,000 off</strong> the Pro plan.
               </p>
             </div>
           </div>

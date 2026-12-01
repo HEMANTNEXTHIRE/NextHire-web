@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { CANDIDATE_TIERS, CHECKOUT_URL, type CandidateTier } from '@/lib/pricing'
+import { CANDIDATE_TIERS, CHECKOUT_URL, QUARTERLY_SAVING, planFeatures, type CandidateTier } from '@/lib/pricing'
 import { FONT, WEIGHT } from '@/constants/typography'
 
 type BillingCycle = 'monthly' | 'quarterly'
@@ -18,6 +18,17 @@ const PLAN_THEMES: Record<CandidateTier['id'], PlanTheme> = {
     bg: '#f9faf9',
     border: '1px solid rgba(19,33,40,0.12)',
     badgeBg: 'rgba(19,33,40,0.07)', badgeColor: '#6b7280',
+    nameColor: '#132128', descColor: '#6b7280',
+    priceColor: '#132128', priceMuted: '#9ca3af',
+    ctaBg: 'transparent', ctaColor: '#132128',
+    ctaBorder: '1.5px solid rgba(19,33,40,0.28)',
+    divider: 'rgba(19,33,40,0.10)', labelColor: '#9ca3af',
+    featureColor: 'rgba(19,33,40,0.62)', checkColor: '#5fa89e',
+  },
+  starter: {
+    bg: '#f9faf9',
+    border: '1px solid rgba(19,33,40,0.12)',
+    badgeBg: 'rgba(61,122,114,0.12)', badgeColor: '#3d7a72',
     nameColor: '#132128', descColor: '#6b7280',
     priceColor: '#132128', priceMuted: '#9ca3af',
     ctaBg: 'transparent', ctaColor: '#132128',
@@ -69,20 +80,11 @@ function priceFor(tier: CandidateTier, cycle: BillingCycle) {
     return {
       display: `₹${perMo}`,
       sub: '/mo · billed quarterly',
-      note: `₹${total} billed quarterly`,
+      note: `₹${total} every 3 months, credits arrive monthly`,
     }
   }
   const m = t.monthly.toLocaleString('en-IN')
   return { display: `₹${m}`, sub: '/mo · billed monthly', note: ' ' }
-}
-
-const FEATURE_OVERRIDES: Partial<Record<CandidateTier['id'], string[]>> = {
-  /* override the source string that contains a hyphen ("Real-time...") */
-  pro: [
-    'Live AI Interview Coach, 30 hours a month',
-    'AI Auto Apply, 1,000 applications a month',
-    'Direct recruiter InMails, 100 a month',
-  ],
 }
 
 const BADGES: Partial<Record<CandidateTier['id'], string>> = {
@@ -91,6 +93,7 @@ const BADGES: Partial<Record<CandidateTier['id'], string>> = {
 
 const CTAS: Record<CandidateTier['id'], string> = {
   free: 'Get started free',
+  starter: 'Start Starter',
   lite: 'Start Lite',
   pro:  'Start Pro',
   max:  'Start Max',
@@ -121,7 +124,10 @@ export default function PlansSection() {
           .ca-plans-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
         }
         @media (min-width: 1024px) {
-          .ca-plans-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+          .ca-plans-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        }
+        @media (min-width: 1280px) {
+          .ca-plans-grid { grid-template-columns: repeat(5, 1fr); gap: 16px; }
         }
       `}</style>
 
@@ -181,7 +187,7 @@ export default function PlansSection() {
                     letterSpacing: '0px',
                     transition: 'background 0.18s ease, color 0.18s ease',
                   }}>
-                    Save 10%
+                    {QUARTERLY_SAVING}
                   </span>
                 )}
               </button>
@@ -195,7 +201,7 @@ export default function PlansSection() {
             const p = priceFor(tier, cycle)
             const isFocus = tier.id === 'pro'
             const badge = BADGES[tier.id]
-            const features = FEATURE_OVERRIDES[tier.id] ?? tier.features
+            const features = planFeatures(tier, 'IN')
             return (
               <div
                 key={tier.id}
@@ -340,7 +346,7 @@ export default function PlansSection() {
         </div>
 
         <p style={{ marginTop: 28, fontSize: FONT.sm, color: MUTED, textAlign: 'center' }}>
-          The <strong style={{ color: DARK_TEXT }}>Pro</strong> plan unlocks the AI Interview Coach. Comparable to tools like Cluely or Parakeet AI, but built to be more affordable for students.
+          Every plan includes the AI Interview Coach, priced by use. Comparable to tools like Cluely or Parakeet AI, but built to be more affordable for students.
         </p>
       </div>
     </section>

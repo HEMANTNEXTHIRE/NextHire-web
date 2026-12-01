@@ -102,7 +102,7 @@ const FEATURES: Feature[] = [
     title: 'AI Auto Apply',
     subtitle: 'Apply while you sleep',
     description: 'AI scans millions of jobs matching your profile and submits tailored applications 24/7, so you wake up to interview requests, not rejections.',
-    plan: 'Free 2 · Lite 400/mo · Pro+ 1,000/mo',
+    plan: '4 credits an application · every plan',
     icon: <IZap />,
   },
   {
@@ -126,15 +126,15 @@ const FEATURES: Feature[] = [
     title: 'AI Interview Coach',
     subtitle: 'Ace every interview',
     description: 'Get real-time AI support during live interviews. It listens to questions as they are asked and helps you respond with relevant answers.',
-    plan: 'Free 20 min · Lite 2 hrs/mo · Pro+ 30 hrs/mo',
+    plan: 'Voice 13 credits a minute · every plan',
     icon: <IMic />,
   },
   {
     id: 5, orbit: 1, posInOrbit: 1,
-    title: 'Recruiter InMail',
-    subtitle: 'Skip the queue',
-    description: 'Message hiring managers directly with personalized outreach and improve your chances of getting noticed.',
-    plan: 'Lite 20/mo · Pro 100/mo · Max 300/mo',
+    title: 'AI Cover Letters',
+    subtitle: 'One for every role',
+    description: 'Write or rewrite a cover letter for each job from your résumé and the job description.',
+    plan: '1 credit a use · every plan',
     icon: <IMail />,
   },
   {
@@ -142,7 +142,7 @@ const FEATURES: Feature[] = [
     title: 'Job Portal Optimization',
     subtitle: 'Stand Out on Job Portals',
     description: 'Optimize your profiles on LinkedIn, Indeed, Naukri, and other job platforms to get seen by more recruiters and improve your chances of getting the right opportunities.',
-    plan: 'Pro & Max plans',
+    plan: '1 credit a use · every plan',
     icon: <ISearch />,
   },
   {
@@ -150,7 +150,7 @@ const FEATURES: Feature[] = [
     title: 'AI Outreach Agent',
     subtitle: "Don't wait to be found",
     description: 'Our AI finds companies that are hiring and sends personalized emails from your email, helping you reach hiring teams directly and get noticed earlier.',
-    plan: 'Max plan · 3,000 credits/mo',
+    plan: '8 credits an email · every plan',
     icon: <ISend />,
   },
   {
@@ -166,7 +166,7 @@ const FEATURES: Feature[] = [
     title: 'Career Page Jobs',
     subtitle: 'All Jobs. Not Just Portal Jobs',
     description: 'Most job portals show only a fraction of jobs. We bring openings directly from company career pages and ATS systems, giving you access to many more roles beyond traditional job boards.',
-    plan: 'Lite+ plans',
+    plan: 'Free on every plan',
     icon: <IBuilding />,
   },
 ]

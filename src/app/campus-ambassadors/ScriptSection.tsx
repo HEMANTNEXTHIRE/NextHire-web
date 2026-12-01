@@ -26,8 +26,7 @@ And it's not just interview help:
 → Tons of free tools too. No excuse not to try it.
 
 🎓 Student only deal for our campus:
-→ ₹1,000 off on Monthly Pro
-→ ₹3,000 off on 3 Month Pro
+→ ₹1,000 off the Pro plan
 
 Use code COLLEGE1000 at checkout.
 🔗 app.nexthireconsulting.com

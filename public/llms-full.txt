@@ -49,39 +49,31 @@ Centralized dashboard tracking all outreach, applications, and interviews. Follo
 
 All plans include access to the web app at https://app.nexthireconsulting.com
 
-### Free Plan (₹0 / $0)
-- Resume Builder
-- Job Tracker
-- 20 minutes of Interview Coach in total
-- 2 AI Auto Apply applications in total
-- No Direct Recruiter InMail
-- No AI Outreach Agent credits
+Every plan unlocks every tool. Plans differ only in how many credits arrive each month, and every action uses a set number of credits from one shared balance. India pays in INR. Other lower income countries pay the INR price converted to USD (INR / 94) and get the India credits. Everyone else pays the USD price and gets the global credits. Quarterly billing is 20% off (2.4 times the monthly price for three months); credits still arrive one month at a time. Monthly is the default.
 
-### Lite Plan (₹1,850 / $19.99 a month)
-- Resume Builder
-- Job Tracker
-- 2 hours Interview Coach per month
-- 400 AI Auto Apply applications per month
-- 20 Direct Recruiter InMails per month
-- No AI Outreach Agent credits
+| Plan    | INR a month | INR a quarter | Credits a month (India) | USD a month | USD a quarter | Credits a month (global) |
+|---------|-------------|---------------|-------------------------|-------------|---------------|--------------------------|
+| Free    | ₹0          | ₹0            | free allowance, once    | $0          | $0            | free allowance, once     |
+| Starter | ₹499        | ₹1,198        | 200                     | $9.99       | $23.98        | 400                      |
+| Lite    | ₹999        | ₹2,398        | 800                     | $19.99      | $47.98        | 1,600                    |
+| Pro     | ₹3,999      | ₹9,598        | 5,000                   | $49.99      | $119.98       | 7,000                    |
+| Max     | ₹4,999      | ₹11,998       | 10,000                  | $99.99      | $239.98       | 18,000                   |
 
-### Pro Plan (₹4,500 / $49.99 a month)
-- Resume Builder
-- Job Tracker
-- 30 hours Interview Coach per month
-- 1,000 AI Auto Apply applications per month
-- 100 Direct Recruiter InMails per month
-- No AI Outreach Agent credits
+### What credits buy
 
-### Max Plan (₹12,000 / $349.99 a month)
-- Resume Builder
-- Job Tracker
-- 30 hours Interview Coach per month
-- 1,000 AI Auto Apply applications per month
-- 300 Direct Recruiter InMails per month
-- 3,000 AI Outreach Agent credits per month
+| Action | Credits |
+|--------|---------|
+| Auto Apply application | 4, charged when submitted or when it stops because it needs details only the candidate has; failed, closed and cancelled runs are free |
+| Outreach email | 8, given back if the email bounces |
+| AI tool use (résumé tailor, build, match or fix, cover letter, LinkedIn or Naukri profile analysis) | 1 |
+| Interview Coach | priced by use: voice is 13 credits a minute; AI answers are priced by length and model (Luna cheapest, Opus most) |
+| Onboarding, job search, status checks, help chat | free |
 
-Quarterly billing available at a 10% discount. Plans do not renew by themselves.
+Example: Lite in India is 800 credits a month, about 200 Auto Apply applications, or 100 Outreach emails, or a mix.
+
+The Free plan, once per person and never refilled: 3 Auto Apply applications, 3 Outreach emails, a short Interview Coach trial, 1 résumé and 1 cover letter.
+
+Plan credits last 30 days. Top ups can be bought while a paid plan is active and last 90 days. Plans do not renew by themselves.
 
 ---
 

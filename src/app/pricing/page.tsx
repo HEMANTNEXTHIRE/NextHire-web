@@ -7,12 +7,12 @@ import { PRICING_FAQS_CANDIDATES } from '@/constants/pricingFaqs'
 const PRICING_URL = 'https://www.nexthireconsulting.com/pricing'
 
 export const metadata: Metadata = {
-  title: 'Pricing | NextHire — Plans for Candidates',
+  title: 'Pricing | NextHire Plans for Candidates',
   description:
-    'Simple, transparent pricing for job seekers. Free forever plan plus Lite, Pro, and Max tiers. Region-aware pricing for India (INR) and global (USD).',
+    'Credit plans for job seekers. Free plan plus Starter, Lite, Pro and Max. Every plan unlocks every tool; plans differ by credits. India pays in INR, the rest of the world in USD.',
   openGraph: {
-    title: 'NextHire Pricing — Plans for Candidates',
-    description: 'Free forever plan plus Lite, Pro, and Max. Region-aware pricing for India and global.',
+    title: 'NextHire Pricing: Plans for Candidates',
+    description: 'Free plan plus Starter, Lite, Pro and Max. Every plan unlocks every tool; plans differ by credits.',
     url: PRICING_URL,
   },
   alternates: { canonical: PRICING_URL },
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'NextHire — AI Job Search Agent',
+  name: 'NextHire: AI Job Search Agent',
   description:
     'AI-powered career platform. Automates job applications, builds ATS-optimized resumes, runs personalised recruiter outreach, and coaches candidates through interviews in real time.',
   serviceType: 'AI Job Search Platform',

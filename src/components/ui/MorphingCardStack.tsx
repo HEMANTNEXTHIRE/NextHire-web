@@ -729,73 +729,6 @@ function JobTrackerAnimation() {
   )
 }
 
-/* ─── Recruiter InMail Animation ─────────────────────────── */
-const RIM_MSG = "Hi Mike, I came across Figma's work on collaborative design and I'm impressed. I'd love to discuss the Senior PM role — my B2B SaaS background would be a strong fit."
-
-function RecruiterInMailAnimation() {
-  const [loopKey, setLoopKey]   = useState(0)
-  const [chars, setChars]       = useState(0)
-  const [sent, setSent]         = useState(false)
-  const [replies, setReplies]   = useState(0)
-
-  useEffect(() => {
-    setChars(0); setSent(false); setReplies(0)
-    const timers: ReturnType<typeof setTimeout>[] = []
-    const t = (fn: () => void, ms: number) => timers.push(setTimeout(fn, ms))
-
-    RIM_MSG.split('').forEach((_, i) => t(() => setChars(i + 1), 400 + i * 28))
-    const end = 400 + RIM_MSG.length * 28
-
-    t(() => setSent(true),    end + 300)
-    t(() => setReplies(1),    end + 2200)
-    t(() => setReplies(2),    end + 3700)
-    t(() => setLoopKey(k => k + 1), end + 5800)
-    return () => timers.forEach(clearTimeout)
-  }, [loopKey])
-
-  return (
-    <div style={{ width: '100%', height: '100%', background: '#f0f7ff', borderRadius: 14, overflow: 'hidden',
-      display: 'flex', flexDirection: 'column', padding: '11px 12px 10px', gap: 8,
-      boxSizing: 'border-box', fontFamily: "'Inter', system-ui, sans-serif", position: 'relative' }}>
-      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none',
-        backgroundImage: 'radial-gradient(circle, rgba(59,130,246,0.06) 1px, transparent 1px)',
-        backgroundSize: '18px 18px' }} />
-
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'relative', zIndex: 1, flexShrink: 0 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <div style={{ display: 'flex', gap: 5 }}>{['#ff5f57','#febc2e','#28c840'].map(c => <div key={c} style={{ width: 9, height: 9, borderRadius: '50%', background: c }} />)}</div>
-          <span style={{ fontSize: 10, fontWeight: 700, color: '#132128', letterSpacing: '-0.02em' }}>Recruiter InMail</span>
-        </div>
-        {replies > 0 && <span style={{ fontSize: 8.5, fontWeight: 700, color: '#1d4ed8', background: '#eff6ff', border: '1px solid #bfdbfe', padding: '2px 7px', borderRadius: 20 }}>{replies} {replies === 1 ? 'Reply' : 'Replies'} ↩</span>}
-      </div>
-
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#fff', border: '1.5px solid #e5e7eb', borderRadius: 10, padding: '7px 10px', position: 'relative', zIndex: 1, flexShrink: 0 }}>
-        <div style={{ width: 26, height: 26, borderRadius: '50%', background: 'linear-gradient(135deg,#3b82f6,#6366f1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 9, fontWeight: 800, color: '#fff', flexShrink: 0 }}>MK</div>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 9.5, fontWeight: 700, color: '#132128', letterSpacing: '-0.02em' }}>Mike Kim</div>
-          <div style={{ fontSize: 8, color: '#6b7280' }}>Senior Recruiter · Figma</div>
-        </div>
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0a66c2" strokeWidth="2" strokeLinecap="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-      </div>
-
-      <div style={{ flex: 1, background: '#fff', border: '1.5px solid #e5e7eb', borderRadius: 10, padding: '9px 10px',
-        position: 'relative', zIndex: 1, overflow: 'hidden', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-        <span style={{ fontSize: 9, color: '#374151', lineHeight: 1.65 }}>
-          {RIM_MSG.slice(0, chars)}
-          {chars > 0 && chars < RIM_MSG.length && <span style={{ display: 'inline-block', width: 1.5, height: 9, background: '#3b82f6', marginLeft: 1, verticalAlign: 'middle', animation: 'nh-ic-cursor 0.8s step-end infinite' }} />}
-        </span>
-      </div>
-
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'relative', zIndex: 1, flexShrink: 0 }}>
-        <span style={{ fontSize: 8, color: '#9ca3af' }}>Personalized by AI · 89% open rate</span>
-        <button style={{ display: 'flex', alignItems: 'center', gap: 4, background: sent ? '#dcfce7' : '#0a66c2', border: 'none', borderRadius: 20, padding: '5px 12px', cursor: 'pointer', fontSize: 9, fontWeight: 700, color: sent ? '#166534' : '#fff', fontFamily: 'inherit', transition: 'all 0.3s ease' }}>
-          {sent ? '✓ Sent' : 'Send InMail'}
-        </button>
-      </div>
-    </div>
-  )
-}
-
 /* ─── Job Portal Optimization Animation ─────────────────── */
 const JPO_PLATFORMS = [
   { name: 'LinkedIn', color: '#0a66c2', start: 52, end: 91, badge: 'All-Star'  },
@@ -1134,18 +1067,11 @@ const ALL_CARDS: CardData[] = [
     mediaComponent: <JobTrackerAnimation />,
   },
   {
-    id: '4', plans: ['pro', 'max'],
+    id: '4', plans: ['lite', 'pro', 'max'],
     title: 'AI Interview Coach',
     description: 'Get real-time AI support during live interviews. It listens to questions as they are asked and helps you respond with relevant answers.',
     accentColor: C.accent,
     mediaComponent: <InterviewCoachAnimation />,
-  },
-  {
-    id: '5', plans: ['lite', 'pro', 'max'],
-    title: 'Recruiter InMail',
-    description: 'Message hiring managers directly with personalized outreach and improve your chances of getting noticed.',
-    accentColor: C.accentM,
-    mediaComponent: <RecruiterInMailAnimation />,
   },
   {
     id: '6', plans: ['lite', 'pro', 'max'],
@@ -1155,14 +1081,14 @@ const ALL_CARDS: CardData[] = [
     mediaComponent: <JobPortalOptimization />,
   },
   {
-    id: '7', plans: ['max'],
+    id: '7', plans: ['lite', 'pro', 'max'],
     title: 'AI Outreach Agent',
     description: 'Our AI finds companies that are hiring and sends personalized emails from your email, helping you reach hiring teams directly and get noticed earlier.',
     accentColor: C.accent,
     mediaComponent: <OutreachAgentAnimation />,
   },
   {
-    id: '8', plans: ['max'],
+    id: '8', plans: ['lite', 'pro', 'max'],
     title: 'AI Interviewer',
     description: 'Practice with AI interview rounds and get feedback on your answers, so you know what to improve before the real thing.',
     accentColor: C.accentM,
