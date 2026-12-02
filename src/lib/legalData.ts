@@ -123,7 +123,7 @@ export const legalPages: LegalPage[] = [
     slug: 'terms-of-service',
     title: 'Terms of Service',
     subtitle: 'The rules and conditions governing use of NextHire services',
-    lastUpdated: 'January 1, 2025',
+    lastUpdated: 'December 2, 2026',
     content: `
       <h2>1. Acceptance of Terms</h2>
       <p>By accessing or using NextHire's website and services, you agree to be bound by these Terms of Service. If you do not agree, please do not use our services.</p>
@@ -135,11 +135,11 @@ export const legalPages: LegalPage[] = [
       <p>You must provide accurate, complete, and current information when creating an account. You are responsible for maintaining the confidentiality of your account credentials and for all activities under your account.</p>
 
       <h2>4. Payment and Billing</h2>
-      <p>Service fees are as described in our pricing plans. Payment is due at the start of each billing period unless you have selected a pay-after-placement option. We offer Monthly, Quarterly, and Annual plans.</p>
-      <p>For pay-after-placement arrangements, payment installments begin 30 days after confirmed placement in a new role.</p>
+      <p>Service fees are as described in our pricing plans. We offer Monthly and Quarterly plans, paid in full when you buy them. Plans do not renew by themselves: when a plan ends, nothing more is charged unless you choose to buy another.</p>
+      <p>Each plan gives you credits, and each action uses a set number of credits from one shared balance. Plan credits arrive one month at a time and end at the end of that month, or when the plan ends if that is sooner. Top up credits can be bought only while a paid plan is active and end when that plan ends. The Free plan's credits are given once per person and are never refilled.</p>
 
       <h2>5. Refunds and Cancellations</h2>
-      <p>Please refer to our Cancellation Policy and Refund Policy for detailed information on cancellations and refunds.</p>
+      <p>Payments are not refundable. Please refer to our Cancellation Policy and Refund Policy for details.</p>
 
       <h2>6. Acceptable Use</h2>
       <p>You agree not to:</p>
@@ -166,62 +166,45 @@ export const legalPages: LegalPage[] = [
   {
     slug: 'cancellation-policy',
     title: 'Cancellation Policy',
-    subtitle: 'How to cancel your NextHire subscription',
-    lastUpdated: 'January 1, 2025',
+    subtitle: 'How NextHire plans end',
+    lastUpdated: 'December 2, 2026',
     content: `
-      <h2>Cancellation Process</h2>
-      <p>You may cancel your NextHire subscription at any time by contacting our support team at support@nexthireconsulting.com or through your account settings.</p>
+      <h2>Plans Do Not Renew</h2>
+      <p>NextHire plans do not renew by themselves, so there is no subscription to cancel. A Monthly plan runs for 30 days and a Quarterly plan for 90 days, and each ends on its own. Nothing more is charged unless you choose to buy another plan. We email you 7, 3 and 1 days before a paid plan ends, and you can renew in one click from Billing.</p>
 
-      <h2>Monthly Plans</h2>
-      <p>You may cancel at any time. Cancellation takes effect at the end of the current billing period. You will continue to have access to services until the end of the period you have paid for.</p>
+      <h2>Stopping Early</h2>
+      <p>If you stop using NextHire before your plan ends, the plan stays active until its end date and you can keep using its credits until then. Payments are not refundable, including for unused time or unused credits. See our Refund Policy.</p>
 
-      <h2>Quarterly Plans</h2>
-      <p>Cancellations must be requested at least 14 days before the end of your current quarter to avoid renewal. If you cancel within 30 days of starting a quarterly plan, you may be eligible for a partial refund per our Refund Policy.</p>
+      <h2>When a Plan Ends</h2>
+      <p>When your plan ends, its unused credits end with it, and so do any top up credits bought on it. Your account stays open, and you can buy another plan at any time.</p>
 
-      <h2>Annual Plans</h2>
-      <p>Annual plans may be cancelled at any time. If you cancel within the first 30 days, you may be eligible for a partial refund. After 30 days, no refund is issued, but you retain access for the remainder of the annual period.</p>
-
-      <h2>Pay-After-Placement Plans</h2>
-      <p>If you are on a pay-after-placement arrangement, cancellation before placement means you owe nothing. If placement has been confirmed, the agreed payment schedule remains in effect.</p>
-
-      <h2>Effect of Cancellation</h2>
-      <p>Upon cancellation, your access to premium features will end at the close of the current billing period. Your account data will be retained for 90 days, after which it may be deleted per our Privacy Policy.</p>
+      <h2>Closing Your Account</h2>
+      <p>To close your account, contact our support team at support@nexthireconsulting.com. Your account data will be retained for 90 days, after which it may be deleted per our Privacy Policy.</p>
 
       <h2>Questions</h2>
-      <p>Contact us at support@nexthireconsulting.com with any questions about cancellation.</p>
+      <p>Contact us at support@nexthireconsulting.com with any questions about your plan.</p>
     `,
   },
   {
     slug: 'refund-policy',
     title: 'Refund Policy',
-    subtitle: 'Our commitment to fair refunds',
-    lastUpdated: 'January 1, 2025',
+    subtitle: 'Payments for NextHire plans and top ups',
+    lastUpdated: 'December 2, 2026',
     content: `
-      <h2>Our Refund Philosophy</h2>
-      <p>We want you to be completely satisfied with NextHire's services. If you're not happy, we want to make it right.</p>
+      <h2>No Refunds</h2>
+      <p>All payments for NextHire plans and top ups are final and are not refundable, in whole or in part. This includes unused time on a plan and unused credits.</p>
 
-      <h2>30-Day Satisfaction Guarantee</h2>
-      <p>If you're not satisfied with your experience within the first 30 days of service, contact us and we'll provide a full refund, no questions asked.</p>
+      <h2>Try Before You Pay</h2>
+      <p>The Free plan lets you try every tool before you pay: 3 Auto Apply applications, 3 recruiter emails, about a minute of Interview Coach, 1 AI résumé use and 1 cover letter, once per person. No credit card is needed.</p>
 
-      <h2>Eligibility for Refunds</h2>
-      <ul>
-        <li><strong>Full refund:</strong> Requested within 30 days of purchase, no placement services used</li>
-        <li><strong>Partial refund:</strong> Requested between 30-60 days, pro-rated based on services used</li>
-        <li><strong>No refund:</strong> After 60 days or after a job placement has been confirmed</li>
-      </ul>
+      <h2>Unused Credits</h2>
+      <p>Unused credits end when their plan ends. Plan credits arrive one month at a time and end at the end of that month, or when the plan ends if that is sooner. Top up credits end when the paid plan they were bought on ends. Credits that end unused are not refunded and do not carry over.</p>
 
-      <h2>How to Request a Refund</h2>
-      <p>Email refunds@nexthireconsulting.com with your account email and reason for the refund. We'll respond within 2 business days.</p>
+      <h2>Payment Disputes</h2>
+      <p>If you dispute a payment with your bank or card issuer (a chargeback), the unspent credits that payment bought are held and its plan is paused while the dispute is open. If the dispute is decided in our favour, the plan and its credits come back. If it is not, the plan is cancelled and those credits are removed.</p>
 
-      <h2>Processing Time</h2>
-      <p>Approved refunds are processed within 5-7 business days to the original payment method.</p>
-
-      <h2>Non-Refundable Items</h2>
-      <ul>
-        <li>Services already rendered (completed resume reviews, coaching sessions)</li>
-        <li>Subscriptions cancelled after successful job placement</li>
-        <li>Pay-after-placement installments once placement is confirmed</li>
-      </ul>
+      <h2>Questions About a Payment</h2>
+      <p>Email refunds@nexthireconsulting.com or support@nexthireconsulting.com with your account email and the payment details. We'll respond within 2 business days.</p>
     `,
   },
   {
