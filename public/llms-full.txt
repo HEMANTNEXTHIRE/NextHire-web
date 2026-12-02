@@ -1,13 +1,13 @@
 # NextHire — Full Content Index for AI Inference
 
-Last updated: 2026-04-18
+Last updated: 2026-12-02
 Source: https://www.nexthireconsulting.com
 
 ---
 
 ## What is NextHire?
 
-NextHire is an AI-powered career growth and job placement platform. It combines artificial intelligence with human expert guidance to help job seekers get hired faster and help companies hire smarter.
+NextHire is an AI-powered career growth and job placement platform. It uses artificial intelligence to help job seekers get hired faster and help companies hire smarter.
 
 Founded in 2021, NextHire has helped over 200,000 professionals across 50+ countries and 1,000+ companies advance their careers. The platform is headquartered in Wilmington, Delaware, US.
 
@@ -20,28 +20,22 @@ Core belief: Everyone deserves access to the tools, connections, and expert guid
 NextHire's candidate platform is an AI job search agent that automates and accelerates the entire job search process. Key capabilities:
 
 ### AI Auto Apply
-The AI agent scans millions of job listings and automatically applies on the candidate's behalf. It generates a role-specific, ATS-optimized resume for every single application — not a one-size-fits-all document. Result: 40× more reach vs. manual applications with zero manual effort.
+The AI agent scans millions of job listings and automatically applies on the candidate's behalf. It generates a role-specific, ATS-optimized resume for every single application, not a one-size-fits-all document. It applies on company career sites, applicant tracking systems and job portals. LinkedIn and Naukri jobs are applied to in the candidate's own Chrome with the NextHire extension. Result: 40× more reach vs. manual applications with zero manual effort.
 
 ### Hidden Role Discovery
 The AI scans hiring signals — LinkedIn tenure gaps, team growth patterns, skill demand indicators — to identify roles before they are publicly posted on job boards. Candidates get first-mover advantage.
 
 ### ATS-Optimized Resume Builder
-AI drafts and optimizes resumes against specific job descriptions. Human career experts then review them. The result is a resume calibrated to keywords, structure, and tone for each target role. Passes the 75% ATS rejection rate that kills most applications.
+AI drafts and optimizes resumes against specific job descriptions. The result is a resume calibrated to keywords, structure, and tone for each target role. Passes the 75% ATS rejection rate that kills most applications.
 
-### Direct Recruiter Outreach (HR Connect)
-Personalized emails sent directly to hiring managers and HR contacts from the candidate's own Gmail account. Built on real signals: role gaps, LinkedIn activity, team growth data. Auto-deleted after delivery. CASA Level 3 certified for Gmail integration security. Network includes 1M+ verified HRs and hiring managers. Achieves 3× reply rate vs cold email average.
+### Recruiter Email Agent
+Personalized emails sent directly to hiring managers and HR contacts from the candidate's own Gmail account, where they stay in the Sent folder. NextHire does not send LinkedIn messages. Built on real signals: role gaps, LinkedIn activity, team growth data. CASA Level 3 certified for Gmail integration security. Network includes 1M+ verified HRs and hiring managers. Achieves 3× reply rate vs cold email average.
 
-### Interview Copilot
-Real-time AI coaching during live interviews. Listens to interview questions and provides instant suggested responses, structured around STAR method. Users report 75% offer rate after using Copilot.
-
-### Mock Interview Coach
-AI-simulated interview sessions calibrated to the candidate's target role. Score-by-score feedback on structure, clarity, and answer quality. Prepares candidates before the real interview.
+### AI Interview Coach
+Real-time AI coaching during live interviews, in a desktop app for Mac and Windows. Listens to interview questions and provides instant suggested responses, structured around STAR method. Users report 75% offer rate after using the Coach.
 
 ### Job & Interview Tracker
 Centralized dashboard tracking all outreach, applications, and interviews. Follow-up reminders so no opportunity falls through.
-
-### Expert Career Advisors
-1:1 sessions with ex-FAANG recruiters and career coaches. Resume review, LinkedIn optimization, career strategy, and placement guidance.
 
 ---
 
@@ -96,8 +90,8 @@ Contact NextHire for custom pricing: support@nexthireconsulting.com
 Traditional job search problems NextHire solves:
 - 75% of resumes are rejected by ATS systems before a human ever reads them. NextHire's AI optimizes every resume per application.
 - Most candidates apply to 20-30 jobs manually. NextHire automates hundreds of targeted applications simultaneously.
-- Cold outreach to recruiters rarely works. NextHire's HR Connect achieves 3× reply rates using real hiring signals and personalized messaging.
-- Interview preparation is expensive and inaccessible. NextHire's Interview Copilot brings real-time AI coaching to every candidate.
+- Cold outreach to recruiters rarely works. NextHire's Recruiter Email Agent achieves 3× reply rates using real hiring signals and personalized messaging.
+- Interview preparation is expensive and inaccessible. NextHire's AI Interview Coach brings real-time AI coaching to every candidate.
 - Job boards only show public listings. NextHire discovers hidden roles before they're posted.
 
 ---
@@ -120,7 +114,6 @@ Founded: 2021
 ### Company Values
 - Integrity First: Transparent pricing, no hidden fees, no empty promises
 - Results Driven: Fixed pricing keeps NextHire accountable to candidate outcomes
-- Human + AI: Cutting-edge AI tools combined with empathy of real career advisors
 - Continuous Support: From first application to final offer — and beyond
 
 ---
@@ -141,7 +134,7 @@ Published topics include:
 ## Technical & Security
 
 - Gmail integration is CASA Level 3 certified
-- Outreach emails are auto-deleted from sent box after delivery for user privacy
+- Outreach emails are sent from the candidate's own Gmail and stay in its Sent folder
 - The platform app at https://app.nexthireconsulting.com is separate from the marketing site
 - The marketing site is statically exported for maximum performance
 
@@ -155,7 +148,7 @@ Published topics include:
 - 1M+ verified HRs and hiring managers in the outreach network
 - 40× more application reach vs manual job search
 - 3× recruiter reply rate vs cold email average
-- 75% offer rate reported by Interview Copilot users
+- 75% offer rate reported by AI Interview Coach users
 - 75% of resumes industry-wide are rejected by ATS before human review
 
 ---
