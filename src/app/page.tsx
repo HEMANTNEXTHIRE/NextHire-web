@@ -15,7 +15,7 @@ const HOME_FAQS = [
   },
   {
     question: 'Is the outreach really from my email?',
-    answer: 'Yes. Emails are sent from your own Gmail identity using Google APIs and stay in your Sent folder, and replies come straight to your inbox. Recruiter contacts are never publicly exposed. This approach is CASA Level 3 certified.',
+    answer: 'Yes. Emails are sent from your own Gmail identity using Google APIs, and replies come straight to your inbox. Recruiter contacts are never publicly exposed. This approach is CASA Level 3 certified.',
   },
   {
     question: 'When do I pay?',

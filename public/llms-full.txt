@@ -29,7 +29,7 @@ The AI scans hiring signals — LinkedIn tenure gaps, team growth patterns, skil
 AI drafts and optimizes resumes against specific job descriptions. The result is a resume calibrated to keywords, structure, and tone for each target role. Passes the 75% ATS rejection rate that kills most applications.
 
 ### Recruiter Email Agent
-Personalized emails sent directly to hiring managers and HR contacts from the candidate's own Gmail account, where they stay in the Sent folder. NextHire does not send LinkedIn messages. Built on real signals: role gaps, LinkedIn activity, team growth data. CASA Level 3 certified for Gmail integration security. Network includes 1M+ verified HRs and hiring managers. Achieves 3× reply rate vs cold email average.
+Personalized emails sent directly to hiring managers and HR contacts from the candidate's own Gmail account. NextHire does not send LinkedIn messages. Built on real signals: role gaps, LinkedIn activity, team growth data. CASA Level 3 certified for Gmail integration security. Network includes 1M+ verified HRs and hiring managers. Achieves 3× reply rate vs cold email average.
 
 ### AI Interview Coach
 Real-time AI coaching during live interviews, in a desktop app for Mac and Windows. Listens to interview questions and provides instant suggested responses, structured around STAR method. Users report 75% offer rate after using the Coach.
@@ -134,7 +134,7 @@ Published topics include:
 ## Technical & Security
 
 - Gmail integration is CASA Level 3 certified
-- Outreach emails are sent from the candidate's own Gmail and stay in its Sent folder
+- Outreach emails are sent from the candidate's own Gmail
 - The platform app at https://app.nexthireconsulting.com is separate from the marketing site
 - The marketing site is statically exported for maximum performance
 
