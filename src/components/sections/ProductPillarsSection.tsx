@@ -14,7 +14,7 @@ const PILLARS = [
     id: 'mastery',
     eyebrow: '03 · Interview mastery',
     title: 'Walk in prepared, every round',
-    body: 'Most rejections come from questions you could have rehearsed. Our AI coach runs full mocks tuned to your target role and gives line-by-line feedback after every answer so each round is sharper than the last.',
+    body: 'Most rejections come from answers that fall apart under pressure. AI Interview Coach runs on your Mac or Windows laptop during the real interview, hears each question and shows you a strong answer in seconds.',
   },
   {
     id: 'pipeline',
@@ -167,7 +167,7 @@ function MasteryVisual() {
       <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 2 }}>
         <span style={{ display: 'inline-block', width: 7, height: 7, borderRadius: '50%', background: '#22c55e', boxShadow: '0 0 0 2px rgba(34,197,94,0.22)' }} />
         <span style={{ fontSize: 11, fontWeight: 800, color: '#5fa89e', letterSpacing: '1px', textTransform: 'uppercase' as const }}>
-          AI Coach · Mock round 3
+          AI Interview Coach · Live
         </span>
       </div>
 
@@ -214,9 +214,9 @@ function MasteryVisual() {
       }}>
         <span style={{ fontSize: 14, flexShrink: 0, marginTop: 1 }}>✦</span>
         <div>
-          <div style={{ fontSize: 12, fontWeight: 700, color: '#3d7a72', marginBottom: 2 }}>Coach feedback</div>
+          <div style={{ fontSize: 12, fontWeight: 700, color: '#3d7a72', marginBottom: 2 }}>Suggested answer</div>
           <div style={{ fontSize: 12, color: '#3d7a72', lineHeight: 1.5 }}>
-            Strong scoping. Add a rollback strategy on next pass.
+            Mention a rollback plan and how you would test each contract.
           </div>
         </div>
       </div>

@@ -39,7 +39,7 @@ export const blogPosts: BlogPost[] = [
       <p>AI interview coaches can simulate real interview scenarios, analyze your responses, and provide instant feedback on content, tone, pacing, and body language (via video). This kind of practice was previously only available to candidates who could afford expensive coaching.</p>
 
       <h2>4. Direct Outreach to HR with AI</h2>
-      <p>Rather than waiting for companies to find you, AI tools can now identify the right hiring managers and help you craft personalized outreach messages that get responses. NextHire's HR Connect feature uses AI to identify the best contacts and personalize messages at scale.</p>
+      <p>Rather than waiting for companies to find you, AI tools can now identify the right hiring managers and help you craft personalized outreach messages that get responses. NextHire's Recruiter Email Agent uses AI to identify the best contacts and personalize messages at scale.</p>
 
       <h2>5. Salary Negotiation Intelligence</h2>
       <p>AI tools can now analyze real-time market data to tell you exactly what a role should pay based on location, company size, your experience, and current demand. Walking into salary negotiations armed with this data gives you a significant advantage.</p>
@@ -90,7 +90,6 @@ export const blogPosts: BlogPost[] = [
 
       <h2>The Hybrid Approach</h2>
       <p>Many professionals use contract work strategically — taking 1-2 year contracts at emerging companies to build their network and skills, then converting to permanent roles when the right opportunity emerges.</p>
-      <p>NextHire's career advisors can help you evaluate specific opportunities and create a strategy that aligns with your long-term goals.</p>
     `,
   },
   {
@@ -135,7 +134,7 @@ export const blogPosts: BlogPost[] = [
 
       <h2>What This Means for Your Career</h2>
       <p>The professionals who thrive in the AI era won't necessarily be those with the most technical credentials — they'll be those who combine technical competence with adaptability, curiosity, and strong communication skills.</p>
-      <p>Now is the time to identify where your skills align with AI-augmented roles and build a transition plan. NextHire's career advisors specialize in helping IT professionals navigate this transition.</p>
+      <p>Now is the time to identify where your skills align with AI-augmented roles and build a transition plan.</p>
     `,
   },
   {
@@ -195,7 +194,7 @@ export const blogPosts: BlogPost[] = [
 
       <p>These five actions alone can dramatically increase the number of recruiter messages you receive within 2-3 weeks.</p>
 
-      <p>At NextHire, our career advisors review and optimize LinkedIn profiles as part of our For Candidates program. If you want a professional set of eyes on your profile, <a href="/contact-us">book a session</a> today.</p>
+      <p>NextHire's LinkedIn Optimizer reads your profile and suggests what to change, so recruiters find you for the roles you want.</p>
     `,
   },
   {
@@ -223,7 +222,7 @@ export const blogPosts: BlogPost[] = [
 
       <h2>A Different Way to Think About Job Searching</h2>
       <p>The candidates who land roles faster are not applying more. They are getting seen earlier. They are reaching the decision-maker directly, not waiting in a pile. They know about roles before they are publicly posted. And they are spending their time talking to people, not filling out forms.</p>
-      <p>This is exactly the problem NextHire was built to solve. Instead of feeding you more job listings to apply to, NextHire works autonomously on your behalf. The AI Auto Apply feature scans millions of fresh postings and submits tailored, ATS-optimized applications the moment they go live, so you are always in that first batch. At the same time, the AI Outreach Agent identifies hiring signals at companies you actually want to work at and reaches out to decision-makers directly from your email, before the role is even posted publicly.</p>
+      <p>This is exactly the problem NextHire was built to solve. Instead of feeding you more job listings to apply to, NextHire works autonomously on your behalf. The AI Auto Apply feature scans millions of fresh postings and submits tailored, ATS-optimized applications the moment they go live, so you are always in that first batch. At the same time, the Recruiter Email Agent identifies hiring signals at companies you actually want to work at and reaches out to decision-makers directly from your email, before the role is even posted publicly.</p>
 
       <h2>The Shift Worth Making</h2>
       <p>Imagine spending your job search time talking to engineering managers, doing interviews, and choosing between offers rather than endlessly refreshing job boards. That is what changes when you stop applying and praying and start using a system that works while you are not looking at a screen.</p>
@@ -295,8 +294,8 @@ export const blogPosts: BlogPost[] = [
       <p>Companies do not announce that they are about to hire. But they leave signals everywhere if you know how to read them. A team that has grown from 5 to 12 people in 6 months is probably hiring more. A VP of Engineering who just joined a Series B company is likely building out their team. A competitor who just raised a funding round is almost certainly expanding headcount in the next quarter.</p>
       <p>The problem is that tracking all of this manually across LinkedIn, company blogs, engineering hubs, and funding announcements is genuinely a full-time job. Most candidates simply do not have the bandwidth to do it while also doing their current work and managing the rest of their search.</p>
 
-      <h2>How the AI Outreach Agent Reads These Signals</h2>
-      <p>NextHire's AI Outreach Agent monitors hiring signals across hundreds of sources simultaneously. It looks at team size changes, new leadership hires, funding announcements, job posting frequency, and tenure patterns within departments. When it detects that a company is likely entering a hiring phase for a role that matches your profile, it flags it and gets ready to act.</p>
+      <h2>How the Recruiter Email Agent Reads These Signals</h2>
+      <p>NextHire's Recruiter Email Agent monitors hiring signals across hundreds of sources simultaneously. It looks at team size changes, new leadership hires, funding announcements, job posting frequency, and tenure patterns within departments. When it detects that a company is likely entering a hiring phase for a role that matches your profile, it flags it and gets ready to act.</p>
       <p>But it does not stop at flagging. The agent then identifies the right person to contact, typically the hiring manager or department head rather than a generic recruiter, and crafts a personalized introduction based on what is actually happening at that company right now. That message goes out from your own Gmail address, not from a third-party platform that screams automated outreach.</p>
 
       <h2>The Difference Between Cold and Contextual</h2>
@@ -363,7 +362,7 @@ export const blogPosts: BlogPost[] = [
 
       <h2>Structure Matters as Much as Content</h2>
       <p>Even a perfectly keyword-matched resume fails if the ATS cannot parse it. NextHire uses resume structures specifically designed to be ATS-readable. No fancy columns, no text boxes, no graphics that hide information from the parser. Clean, linear formatting that systems can extract reliably, every time.</p>
-      <p>After the automated pass, a human still reads the resume. So it also has to look good and communicate your impact clearly. NextHire's expert advisors review your base resume before the AI uses it as a foundation, checking structure, clarity of achievements, and overall narrative so the human step goes as well as the automated one.</p>
+      <p>After the automated pass, a human still reads the resume. So it also has to look good and communicate your impact clearly.</p>
 
       <h2>The Feedback Loop That Improves Over Time</h2>
       <p>One of the most useful features in NextHire is seeing your ATS match score before an application is submitted. If one role shows a 63 percent match and another shows a 91 percent match, you can prioritize accordingly or adjust your profile to improve weaker areas. Over time, the data from your applications tells you which types of roles you are matching best for, which helps you refine your targeting and your resume simultaneously.</p>
@@ -378,7 +377,7 @@ export const blogPosts: BlogPost[] = [
     author: 'NextHire Team',
     readTime: '6 min read',
     heroImage: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&h=460&q=80',
-    excerpt: 'Most interview rejections come from questions candidates could have prepared for. Real-time AI coaching changes the equation entirely, from mock sessions to live support during the actual interview.',
+    excerpt: 'Most interview rejections come from questions candidates could have prepared for. Real-time AI coaching changes the equation entirely, with live support during the actual interview.',
     content: `
       <h2>Most Interview Failures Are Preventable</h2>
       <p>After talking to thousands of candidates who have gone through hiring processes, a consistent pattern emerges. The rejections that sting the most are not the ones where someone was clearly underqualified. They are the ones where the candidate knew their material but stumbled on a question they could have easily prepared for with a little more structure.</p>
@@ -389,20 +388,13 @@ export const blogPosts: BlogPost[] = [
       <p>When there is a real offer on the line, your mind works differently. You second-guess yourself. You lose the thread halfway through an answer. You blank on the example you had ready. Preparation in a low-stakes environment only partially transfers to the real thing.</p>
 
       <h2>Real-Time Intelligence During the Interview</h2>
-      <p>NextHire's AI Interview Coach works differently from any prep method you have tried before. During a live interview, whether video or in-person, the AI listens to the questions being asked and surfaces structured, relevant answer frameworks for you to draw from in real time.</p>
+      <p>NextHire's AI Interview Coach works differently from any prep method you have tried before. During a live video interview on Zoom, Google Meet or Microsoft Teams, the AI listens to the questions being asked and surfaces structured, relevant answer frameworks for you to draw from in real time.</p>
       <p>It is not feeding you a script to read out loud. It is giving you the structure and the memory prompt so you do not freeze or ramble when the pressure is on. If the interviewer asks about a project failure, the coach surfaces your most relevant experience and suggests how to frame it using a structure that lands well. You are still doing the talking. The AI is giving your memory and composure a support system when you need it most.</p>
-
-      <h2>Mock Rounds That Build Real Confidence</h2>
-      <p>Outside of live interviews, you can run full mock sessions with the AI acting as the interviewer. It asks role-specific questions based on the actual job description of the role you are targeting. After each of your answers, it gives you line-by-line feedback on what worked and what could be sharper, with specific suggestions rather than generic notes.</p>
-      <p>The feedback is pointed. Not just "be more concise" but "your opening was strong but you lost clarity in the middle, here is a tighter version of the same story." After three or four sessions like this, you start internalizing the structure and your actual interviews feel much more controlled and deliberate.</p>
 
       <h2>Staying Sharp Across Every Round</h2>
       <p>Interview processes often run four or five rounds with different interviewers across different teams. One of the hardest parts is maintaining energy and consistency when you have told your origin story a dozen times and answered variations of the same questions to six different people across two weeks.</p>
-      <p>The AI Coach helps you stay sharp across every round, not just the first one. By the time most NextHire candidates reach a final round, they have done enough structured practice and received enough specific feedback that they feel genuinely prepared rather than just hoping the nerves do not show.</p>
+      <p>The AI Coach helps you stay sharp across every round, not just the first one. By the time most NextHire candidates reach a final round, they know the coach is with them in every answer, so they feel genuinely prepared rather than just hoping the nerves do not show.</p>
 
-      <blockquote>
-        "I bombed my first two interviews that month. After a few weeks of mock rounds with the AI coach, I went through a four-round process and got the offer. The difference in my own preparation was obvious." — Sanjana R., Data Analyst
-      </blockquote>
     `,
   },
   {
@@ -463,7 +455,7 @@ export const blogPosts: BlogPost[] = [
       <p>Your email can also be forwarded easily. If the hiring manager you reached is not the right contact but wants to pass you along to someone who is, they can forward your message in five seconds. That kind of warm handoff happens far more often than most candidates realize, and it bypasses the application queue entirely.</p>
 
       <h2>What Scale Makes Possible</h2>
-      <p>Every NextHire plan includes the AI Outreach Agent, and each email it sends costs 8 credits. On the Max plan that is up to 2,250 personalized emails a month outside India, or 1,250 in India, if you spend all your credits on outreach. That kind of reach, combined with genuine personalization and direct email delivery, creates a consistent pipeline of real conversations. The goal is not to blast everyone. It is to have enough relevant, specific outreach happening simultaneously that you are regularly getting into early conversations with decision-makers at the companies you actually want to work at.</p>
+      <p>Every NextHire plan includes the Recruiter Email Agent, and each email it sends costs 8 credits. On the Max plan that is up to 2,250 personalized emails a month outside India, or 1,250 in India, if you spend all your credits on outreach. That kind of reach, combined with genuine personalization and direct email delivery, creates a consistent pipeline of real conversations. The goal is not to blast everyone. It is to have enough relevant, specific outreach happening simultaneously that you are regularly getting into early conversations with decision-makers at the companies you actually want to work at.</p>
     `,
   },
   {
@@ -485,7 +477,7 @@ export const blogPosts: BlogPost[] = [
       <p>Compare this to a candidate who was introduced through a shared contact, or who sent a well-researched email to the hiring manager directly before the role was even posted. That candidate enters the conversation with a completely different level of credibility and priority. The job board applicant is competing with hundreds of people. The other candidate is being considered from the start.</p>
 
       <h2>What NextHire Does Instead</h2>
-      <p>NextHire operates across three channels simultaneously that job boards simply cannot touch. First, AI Auto Apply covers the public job listing space but with speed and precision that manual applying cannot match. You are in the first wave of applicants for every relevant role the moment it goes live. Second, the AI Outreach Agent covers the hidden job market by reaching decision-makers with personalized outreach before roles are publicly posted. Third, Job Portal Optimization and profile work ensures that inbound recruiter interest increases, so opportunities come to you at the same time you are going after them.</p>
+      <p>NextHire operates across three channels simultaneously that job boards simply cannot touch. First, AI Auto Apply covers the public job listing space but with speed and precision that manual applying cannot match. You are in the first wave of applicants for every relevant role the moment it goes live. Second, the Recruiter Email Agent covers the hidden job market by reaching decision-makers with personalized outreach before roles are publicly posted. Third, Job Portal Optimization and profile work ensures that inbound recruiter interest increases, so opportunities come to you at the same time you are going after them.</p>
       <p>The result is that you are not just playing the job board game slightly better. You are running a fundamentally different playbook at the same time.</p>
 
       <h2>The Honest Comparison</h2>
@@ -508,7 +500,7 @@ export const blogPosts: BlogPost[] = [
     content: `
       <h2>Not Every Job Search Looks the Same</h2>
       <p>Someone who just graduated and is looking for their first full-time role needs different tools than a senior engineer who wants to make a targeted move into a specific type of company. Someone urgently between jobs has different priorities than someone who is comfortably employed and exploring options quietly on the side.</p>
-      <p>NextHire's plans were designed around this reality. Every plan unlocks every tool: Auto Apply, the AI Outreach Agent, Interview Coach and the AI résumé and cover letter tools. Plans differ only in how many credits you get each month, so you pick the plan that matches how much you want done.</p>
+      <p>NextHire's plans were designed around this reality. Every plan unlocks every tool: Auto Apply, the Recruiter Email Agent, Interview Coach and the AI résumé and cover letter tools. Plans differ only in how many credits you get each month, so you pick the plan that matches how much you want done.</p>
 
       <h2>Starting with Free</h2>
       <p>The Free plan lets you try every tool once. You get 3 Auto Apply applications, 3 Outreach emails, a short Interview Coach trial, 1 résumé and 1 cover letter, once per person. Job search and the Job Tracker never use credits, so you can keep using them for as long as you like.</p>
@@ -523,7 +515,7 @@ export const blogPosts: BlogPost[] = [
       <p>Pro is for candidates who are serious about a specific target company or role type and want to bring every tool to the process at the same time: applications, outreach and interview coaching.</p>
 
       <h2>Max for Full Autopilot</h2>
-      <p>Max has the most credits: 10,000 a month in India and 18,000 elsewhere. It suits candidates who lean on the AI Outreach Agent, which finds companies that are likely hiring and reaches out to the people who decide, directly from your email, before roles go live on any job board. Each Outreach email costs 8 credits.</p>
+      <p>Max has the most credits: 10,000 a month in India and 18,000 elsewhere. It suits candidates who lean on the Recruiter Email Agent, which finds companies that are likely hiring and reaches out to the people who decide, directly from your email, before roles go live on any job board. Each Outreach email costs 8 credits.</p>
       <p>Max is for candidates targeting senior or specialized roles where competition on job boards is steep but direct relationships matter most, or for anyone who wants every tool working at full volume.</p>
 
       <h2>The Simplest Way to Choose</h2>

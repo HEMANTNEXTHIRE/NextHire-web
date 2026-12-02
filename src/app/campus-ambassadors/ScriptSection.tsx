@@ -20,10 +20,10 @@ It's an AI copilot that quietly runs in the background of your call, listens to 
 
 And it's not just interview help:
 
-→ Auto applies to jobs on Naukri, LinkedIn and Indeed
+→ Auto applies on company career sites and job portals, plus Naukri and LinkedIn from your own Chrome
 → Builds ATS optimised resumes tailored to each JD
 → Sends AI personalised cold emails to recruiters
-→ Tons of free tools too. No excuse not to try it.
+→ Free credits to try every tool once. No excuse not to try it.
 
 🎓 Student only deal for our campus:
 → ₹1,000 off the Pro plan

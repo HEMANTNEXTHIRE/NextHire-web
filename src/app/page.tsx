@@ -15,11 +15,11 @@ const HOME_FAQS = [
   },
   {
     question: 'Is the outreach really from my email?',
-    answer: 'Yes. Emails are sent from your own Gmail identity using Google APIs, and are automatically deleted from your Sent folder after delivery. Recruiter contacts are never publicly exposed. This approach is CASA Level 3 certified.',
+    answer: 'Yes. Emails are sent from your own Gmail identity using Google APIs and stay in your Sent folder, and replies come straight to your inbox. Recruiter contacts are never publicly exposed. This approach is CASA Level 3 certified.',
   },
   {
     question: 'When do I pay?',
-    answer: 'NextHire keeps pricing simple and fixed, with no success fees and no hidden charges. You know exactly what you pay upfront, and our team is fully incentivised to get you placed as fast as possible.',
+    answer: 'You pay upfront for a monthly or quarterly plan, and each action uses credits from one shared balance. There are no success fees and no hidden charges, and plans never renew by themselves.',
   },
   {
     question: 'What roles and industries does this work for?',

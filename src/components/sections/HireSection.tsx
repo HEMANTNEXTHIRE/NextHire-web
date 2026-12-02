@@ -30,7 +30,7 @@ const CARDS = [
     title: 'Apply to hundreds of\njobs while you sleep',
     features: [
       'ATS-optimised resumes tailored to every job description before sending',
-      'Covers LinkedIn, Indeed, Naukri, Greenhouse, Lever and 60+ portals',
+      'Career sites, applicant tracking systems and job portals, plus LinkedIn and Naukri in your own Chrome',
       'AI powered job recommendations tailored to your skills, experience, and career goals',
     ],
     stat1: { n: '40×', l: 'more reach vs manual' },
@@ -39,7 +39,7 @@ const CARDS = [
   },
   {
     bg: '#eef7f3',
-    tag: 'AI Outreach Agent',
+    tag: 'Recruiter Email Agent',
     href: 'https://app.nexthireconsulting.com/ai-outreach',
     title: 'Reach hiring managers\nbefore roles go live',
     features: [
@@ -58,7 +58,7 @@ const CARDS = [
     title: 'A new resume for\nevery role in seconds',
     features: [
       'Every resume aligned to the role\'s exact required skills and language',
-      'Expert advisors check structure, tone, and impact before delivery',
+      'Edit any part by hand, or tell the AI what to change',
       'Every variant saved — swap and reuse for similar future roles',
     ],
     stat1: { n: '82%', l: 'ATS pass rate' },
@@ -71,9 +71,9 @@ const CARDS = [
     href: 'https://app.nexthireconsulting.com/portal-optimization',
     title: 'More visibility,\nmore interviews',
     features: [
-      'AI-optimises your LinkedIn, Indeed, and Naukri profiles for recruiter search algorithms',
+      'AI-optimises your LinkedIn and Naukri profiles for recruiter search algorithms',
       'Keyword-tuned headlines and summaries matched to your target roles and companies',
-      'Weekly reports on profile views, search appearances, and direct recruiter outreach',
+      'A fresh analysis whenever you update your profile',
     ],
     stat1: { n: '5×', l: 'more profile views' },
     stat2: { n: '64%', l: 'more interviews booked' },
@@ -147,7 +147,7 @@ function AutoApplyMockup() {
 
           <div style={{ background: P.surface, border: `1px solid ${P.border}`, borderRadius: 10, padding: '10px 12px' }}>
             <div style={{ fontSize: FONT.sm, fontWeight: WEIGHT.bold, color: P.dark, marginBottom: 3 }}>Portal Coverage</div>
-            <div style={{ fontSize: FONT.xs, color: P.muted, lineHeight: 1.45 }}>LinkedIn, Indeed, Naukri, and 60+ portals.</div>
+            <div style={{ fontSize: FONT.xs, color: P.muted, lineHeight: 1.45 }}>Career sites, applicant tracking systems and job portals.</div>
           </div>
 
           <div style={{ background: P.mint, border: `1.5px solid ${P.sage}`, borderRadius: 10, padding: '10px 12px' }}>
@@ -320,7 +320,7 @@ function ResumeMockup() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16, height: '100%' }}>
 
       <PanelHeader dot label="Resume Builder · Generating"
-        right={<Badge color={P.accentD} bg={P.mint}>Expert reviewing</Badge>}
+        right={<Badge color={P.accentD} bg={P.mint}>AI tailoring</Badge>}
       />
 
       {/* Target row */}
@@ -381,7 +381,6 @@ function ResumeMockup() {
 function PortalOptMockup() {
   const platforms = [
     { name: 'LinkedIn',  score: 94, color: '#0a66c2', bg: '#e8f0fb' },
-    { name: 'Indeed',    score: 88, color: '#2164f3', bg: '#eef2ff' },
     { name: 'Naukri',    score: 91, color: '#ff7555', bg: '#fff1ee' },
   ]
   const r = 44
@@ -392,7 +391,7 @@ function PortalOptMockup() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14, height: '100%' }}>
 
       <PanelHeader dot label="Profile Optimization · Active"
-        right={<Badge color={P.accentD} bg={P.mint}>3 portals synced</Badge>}
+        right={<Badge color={P.accentD} bg={P.mint}>2 portals synced</Badge>}
       />
 
       {/* Score ring + platform bars */}

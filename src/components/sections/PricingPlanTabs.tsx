@@ -154,7 +154,7 @@ function FreeVisual() {
 
   return (
     <InfographicShell badges={[
-      { icon: '🔓', title: 'Free forever', sub: 'No credit card needed', style: { top: 10, left: 10 } },
+      { icon: '🔓', title: 'Free credits, once', sub: 'No credit card needed', style: { top: 10, left: 10 } },
       { icon: '👁', title: '14 companies viewed', sub: 'Your profile this week', style: { top: 10, right: 10 } },
       { icon: '📄', title: 'Resume Builder', sub: 'ATS-optimized templates', style: { bottom: 10, right: 10 } },
     ]}>
@@ -199,7 +199,7 @@ function LiteVisual() {
     <InfographicShell badges={[
       { icon: '⚡', title: 'Runs 24/7', sub: 'Applies while you sleep', style: { top: 10, left: 10 } },
       { icon: '📊', title: '82% ATS pass', sub: 'AI-tailored per role', style: { top: 10, right: 10 } },
-      { icon: '🌐', title: '60+ platforms', sub: 'LinkedIn · Indeed · Glassdoor', style: { bottom: 10, right: 10 } },
+      { icon: '🌐', title: 'Career sites and ATSes', sub: 'Plus LinkedIn and Naukri in Chrome', style: { bottom: 10, right: 10 } },
     ]}>
       <AppDots />
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
@@ -294,7 +294,7 @@ function MaxVisual() {
     ]}>
       <AppDots />
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-        <span style={{ fontSize: 11, fontWeight: 700, color: '#132128', letterSpacing: '-0.2px' }}>Outreach Agent</span>
+        <span style={{ fontSize: 11, fontWeight: 700, color: '#132128', letterSpacing: '-0.2px' }}>Recruiter Email Agent</span>
         <span style={{ fontSize: 10, fontWeight: 700, color: '#338632', background: '#e6f4ea', padding: '2px 8px', borderRadius: 20 }}>● Live</span>
       </div>
 

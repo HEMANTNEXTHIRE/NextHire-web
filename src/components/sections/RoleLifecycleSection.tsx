@@ -167,7 +167,7 @@ function DirectOutreachIllustration() {
             background: P.accent, color: '#fff', borderRadius: 20,
             padding: '6px 20px', fontSize: FONT.sm, fontWeight: WEIGHT.semi,
           }}>Send</div>
-          <span style={{ fontSize: 10, color: P.muted }}>🔒 CASA L3 · Auto-deleted after delivery</span>
+          <span style={{ fontSize: 10, color: P.muted }}>🔒 CASA L3 · Stays in your Sent folder</span>
         </div>
       </Card>
 

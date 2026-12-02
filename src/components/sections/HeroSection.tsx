@@ -16,25 +16,25 @@ const HERO_COPY = {
     eyebrow: 'For every stage of your job search',
     line1: 'Get more interviews.',
     line2: 'Land a better offer.',
-    sub: 'You choose the jobs. NextHire applies for you, messages HR on Gmail and LinkedIn, and helps you live in the interview.',
+    sub: 'You choose the jobs. NextHire applies for you, emails HR from your Gmail, and helps you live in the interview.',
   },
   B: {
     eyebrow: "Job hunting is hard. It doesn't have to be slow.",
     line1: 'We do the applying.',
     line2: 'You do the interviews.',
-    sub: 'NextHire applies to jobs for you, messages hiring managers on Gmail and LinkedIn, and helps you live in every interview.',
+    sub: 'NextHire applies to jobs for you, emails hiring managers from your Gmail, and helps you live in every interview.',
   },
   C: {
     eyebrow: 'One app for your whole job search',
     line1: 'Get noticed. Get called.',
     line2: 'Get hired.',
-    sub: 'From your resume to your offer letter, NextHire handles the hard parts: applying, reaching HR on Gmail and LinkedIn, and helping you live in interviews.',
+    sub: 'From your resume to your offer letter, NextHire handles the hard parts: applying, emailing HR from your Gmail, and helping you live in interviews.',
   },
 } as const
 const HERO_VERSION: keyof typeof HERO_COPY = 'A'
 
 /* The four stages, each one a NextHire tool: resume and profiles, Auto Apply,
-   Outreach and LinkedIn InMail, Interview Coach */
+   Recruiter Email Agent, Interview Coach */
 const HERO_STEPS = ['Fix your resume', 'Apply to more jobs', 'Message HR directly', 'Ace the interview']
 
 /* The hero box is the front door to Fin, the one assistant across the site and the app.

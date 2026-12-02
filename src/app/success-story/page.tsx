@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 }
 
 const STATS = [
-  { value: '1M+',  label: 'Professionals helped'    },
+  { value: '200K+', label: 'Professionals helped'    },
   { value: '95%',  label: 'Placement success rate'  },
   { value: '30',   label: 'Days avg to first offer' },
   { value: '40%',  label: 'Avg salary increase'     },
@@ -73,8 +73,8 @@ const CARDS = [
   {
     id: 'c5', span: '2 / 4',      /* wide */
     accent: '#22c55e',
-    tag: 'AI Interviewer',
-    quote: 'Mock interviews calibrated to exactly my target companies. By the time I walked into the real interviews I had answered every question type before. Landed 3 offers and negotiated the best package of my career.',
+    tag: 'AI Interview Coach',
+    quote: 'Landed 3 offers and negotiated the best package of my career.',
     name: 'Vikram Singh',
     role: 'DevOps Engineer',
     company: 'Cloud Services Company',
@@ -118,7 +118,7 @@ const CARDS = [
   {
     id: 'c9', span: '3 / 5',      /* wide */
     accent: '#5fa89e',
-    tag: 'Outreach Agent',
+    tag: 'Recruiter Email Agent',
     quote: 'Coming from a non-traditional background I thought landing a senior tech role was impossible. The outreach agent introduced me directly to three founders. One of them hired me. The team believed in my story before I even knew how to tell it.',
     name: 'Rohan Mehta',
     role: 'Growth Lead',

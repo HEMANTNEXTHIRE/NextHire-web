@@ -47,8 +47,8 @@ type MegaFeature = {
 
 const CANDIDATE_MEGA_FEATURES: MegaFeature[] = [
   {
-    title: 'AI Outreach Agent',
-    desc: 'Personalised emails to hiring managers from your Gmail — privacy-safe, auto-deleted after send.',
+    title: 'Recruiter Email Agent',
+    desc: 'Personalised emails to hiring managers, sent from your own Gmail.',
     href: 'https://app.nexthireconsulting.com/ai-outreach',
   },
   {
@@ -58,7 +58,7 @@ const CANDIDATE_MEGA_FEATURES: MegaFeature[] = [
   },
   {
     title: 'Resume Builder',
-    desc: 'AI-drafted, expert-reviewed resumes tuned to every role you target.',
+    desc: 'AI-drafted resumes tuned to every role you target.',
     href: 'https://app.nexthireconsulting.com/resume/builder',
   },
   {
