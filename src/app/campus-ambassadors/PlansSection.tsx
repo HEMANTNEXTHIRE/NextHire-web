@@ -73,7 +73,7 @@ const PLAN_THEMES: Record<CandidateTier['id'], PlanTheme> = {
 /* INR-only display strings (campus audience is India) */
 function priceFor(tier: CandidateTier, cycle: BillingCycle) {
   const t = tier.inr
-  if (t.monthly === 0) return { display: '₹0', sub: 'Free forever', note: ' ' }
+  if (t.monthly === 0) return { display: '₹0', sub: 'One time free credits', note: ' ' }
   if (cycle === 'quarterly') {
     const perMo = t.quarterly.toLocaleString('en-IN')
     const total = t.quarterlyTotal.toLocaleString('en-IN')

@@ -214,7 +214,7 @@ function PillarMockupDriveSignups({ accent }: { accent: string }) {
   const PLAN_ROWS = CANDIDATE_TIERS.map(t => ({
     name: t.name,
     price: `₹${t.inr.monthly.toLocaleString('en-IN')}`,
-    sub: t.inr.monthly === 0 ? 'forever' : 'per month',
+    sub: t.inr.monthly === 0 ? 'one time' : 'per month',
     selected: t.id === 'pro',
   }))
   return (

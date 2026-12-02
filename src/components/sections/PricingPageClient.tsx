@@ -64,7 +64,7 @@ function priceFmt(plan: PlanBase, cycle: BillingCycle, region: Region) {
   const isIndia = region === 'IN'
   const tier = tierPrice(plan, region)
   const sym  = isIndia ? '₹' : '$'
-  if (tier.monthly === 0) return { display: `${sym}0`, sub: 'Free forever', note: ' ' }
+  if (tier.monthly === 0) return { display: `${sym}0`, sub: 'One time free credits', note: ' ' }
   if (cycle === 'quarterly') {
     const q = isIndia ? tier.quarterly.toLocaleString('en-IN') : tier.quarterly.toFixed(2)
     const t = isIndia ? tier.quarterlyTotal.toLocaleString('en-IN') : tier.quarterlyTotal.toFixed(2)
