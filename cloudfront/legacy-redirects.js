@@ -24,6 +24,9 @@
 //   (clicking works because Next's client-side router handles it).
 //
 // What it does:
+//   0. Apex → www: a request whose Host is the bare apex is 301'd to
+//      www with the same path and query, before anything below. www is
+//      the one canonical host (consolidates link equity and crawl).
 //   1. Exact-match table of known legacy URLs → modern URL (renames and
 //      special cases handled here).
 //   2. Generic fallback for any other `*.html` request — strips the
@@ -53,6 +56,8 @@
 //      needed for function updates):
 //        curl -sI https://www.nexthireconsulting.com/marketing-disclosure.html
 //        # expect: HTTP/2 301  +  location: /marketing-disclosure/
+//        curl -sI https://nexthireconsulting.com/pricing/
+//        # expect: HTTP/2 301  +  location: https://www.nexthireconsulting.com/pricing/
 //
 // Updating: edit this file, paste into the same CF Function, Publish.
 //           Keep this file as the source of truth.
@@ -60,6 +65,14 @@
 function handler(event) {
   var req = event.request;
   var uri = req.uri;
+
+  // www is the canonical host. Send the bare apex to it with a single 301, preserving path and query.
+  // The raw path is kept, so a legacy apex `*.html` URL is normalised to its trailing-slash form by
+  // the rules below on the redirected (www) request. Runs first, before any URI handling.
+  var host = (req.headers && req.headers.host && req.headers.host.value) || '';
+  if (host === 'nexthireconsulting.com') {
+    return redirect301('https://www.nexthireconsulting.com' + uri + buildQueryString(req.querystring));
+  }
 
   // Exact-match table for legacy URLs that need a specific destination
   // (rename, removed route, weird casing/spacing the generic rule can't
