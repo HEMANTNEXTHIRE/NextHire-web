@@ -471,7 +471,7 @@ export default function VerticalAccordionSection() {
             The full platform
           </div>
           <h2 style={{
-            fontFamily: "'Droid Serif', Georgia, serif",
+            fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
             fontSize: FONT.sectionClamp,
             fontWeight: 400,
             fontStyle: 'normal',

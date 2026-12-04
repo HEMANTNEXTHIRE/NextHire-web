@@ -10,10 +10,9 @@ export const FOOTER_COMPANY_TOOLS = [
 
 export const FOOTER_CANDIDATE_TOOLS = [
   { label: 'Recruiter Email Agent', href: 'https://app.nexthireconsulting.com/ai-outreach' },
-  { label: 'AI Auto Apply',      href: 'https://app.nexthireconsulting.com/auto-apply' },
+  { label: 'Auto Apply',      href: 'https://app.nexthireconsulting.com/auto-apply' },
   { label: 'Resume Builder',     href: 'https://app.nexthireconsulting.com/resume/builder' },
-  { label: 'AI Interview Coach', href: 'https://app.nexthireconsulting.com/interview-copilot' },
-  { label: 'LinkedIn Optimizer', href: 'https://app.nexthireconsulting.com/profile/linkedin' },
-  { label: 'Naukri Optimizer',   href: 'https://app.nexthireconsulting.com/profile/naukri' },
+  { label: 'Interview Coach', href: 'https://app.nexthireconsulting.com/interview-copilot' },
+  { label: 'Profile Optimizer', href: 'https://app.nexthireconsulting.com/profile/linkedin' },
   { label: 'Job Tracker',        href: 'https://app.nexthireconsulting.com/tracker' },
 ] as const

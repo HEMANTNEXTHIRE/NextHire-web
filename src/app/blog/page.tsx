@@ -63,12 +63,12 @@ export default async function BlogIndexPage() {
 
           {/* Headline */}
           <div style={{ marginBottom: 32 }}>
-            <h1 style={{ margin: 0, letterSpacing: '-0.7px', fontSynthesis: 'none' }}>
+            <h1 className="nh-display" style={{ margin: 0, letterSpacing: '-0.7px', fontSynthesis: 'none' }}>
               <span className="nh-hero-line" style={{
                 display: 'block',
                 fontSize: 'clamp(34px, 9vw, 72px)', fontWeight: 450,
                 color: '#132128', lineHeight: 1.2,
-                fontFamily: "'Droid Serif', Georgia, 'Times New Roman', serif",
+                fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
               }}>
                 Career Insights
               </span>
@@ -76,7 +76,7 @@ export default async function BlogIndexPage() {
                 display: 'block',
                 fontSize: 'clamp(34px, 9vw, 72px)', fontWeight: 450,
                 color: '#338632', lineHeight: 1.2,
-                fontFamily: "'Droid Serif', Georgia, 'Times New Roman', serif",
+                fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
               }}>
                 &amp; Expert Advice
               </span>

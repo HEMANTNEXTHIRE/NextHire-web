@@ -44,7 +44,7 @@ export default function WithWithoutSection() {
             The difference
           </div>
           <h2 style={{
-            fontFamily: "'Droid Serif', Georgia, serif",
+            fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
             fontSize: 'clamp(32px, 4vw, 52px)', fontWeight: 500,
             color: '#132128', margin: 0,
             letterSpacing: '-1.1px', lineHeight: 1.15,
@@ -203,7 +203,7 @@ export default function WithWithoutSection() {
             </span>
 
             <h3 style={{
-              fontFamily: "'Droid Serif', Georgia, serif",
+              fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
               fontSize: 'clamp(24px, 2.8vw, 38px)',
               fontWeight: 400, color: '#ffffff',
               margin: '0 0 36px',

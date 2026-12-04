@@ -90,16 +90,7 @@ export default function PricingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <PricingPageClient />
-      <DualActionCTA
-        leftTitle="GET STARTED"
-        leftSubtitle="Kickstart Your Career Journey"
-        leftLabel="Start free"
-        leftHref="https://app.nexthireconsulting.com"
-        rightTitle="TALK TO AN EXPERT"
-        rightSubtitle="Build a team that wins"
-        rightLabel="Schedule Now"
-        rightHref="/contact-us"
-      />
+      <DualActionCTA />
     </>
   )
 }

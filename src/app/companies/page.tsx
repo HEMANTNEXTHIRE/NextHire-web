@@ -18,12 +18,11 @@ export default function CompaniesPage() {
     <>
       <CompaniesPageClient />
       <DualActionCTA
-        leftTitle="GET STARTED"
-        leftSubtitle="Build a team that wins"
+        leftSubtitle="Build a team that wins."
+        leftDesc="AI agents source, screen and reach out, so your team only meets finalists."
         leftLabel="Start hiring free"
         leftHref="https://app.nexthireconsulting.com"
-        rightTitle="TALK TO AN EXPERT"
-        rightSubtitle="Let our team walk you through the platform"
+        rightSubtitle="Prefer a walkthrough?"
         rightLabel="Book a demo"
         rightHref="/contact-us"
       />

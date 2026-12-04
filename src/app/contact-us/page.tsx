@@ -12,7 +12,7 @@ const HOME = {
   accent: '#338632',
   subtext: '#6b7280',
   muted: '#9ca3af',
-  ctaMint: '#1de9b6',
+  ctaMint: '#1a3338',
   hairline: '#e5e7eb',
 }
 
@@ -23,10 +23,10 @@ const NH_PANEL = {
 export const metadata: Metadata = {
   title: 'Contact Us | NextHire',
   description:
-    'Get in touch with NextHire. Job seekers, hiring teams, partnerships, or careers — we respond within one business day.',
+    'Get in touch with NextHire. Job seekers, hiring teams, partnerships, or careers. We respond within one business day.',
   openGraph: {
     title: 'Contact Us | NextHire',
-    description: 'Reach the NextHire team — we’re here to help.',
+    description: 'Reach the NextHire team. We’re here to help.',
   },
   alternates: { canonical: 'https://www.nexthireconsulting.com/contact-us' },
 }
@@ -144,7 +144,7 @@ export default function ContactUsPage() {
             </span>
           </div>
 
-          <h1
+          <h1 className="nh-display"
             style={{
               color: '#132128',
               fontSize: 'clamp(36px, 6vw, 76px)',
@@ -168,7 +168,7 @@ export default function ContactUsPage() {
               maxWidth: 620,
             }}
           >
-            We reply within one business day — demos, pricing, support, or careers.
+            We reply within one business day: demos, pricing, support, or careers.
           </p>
         </div>
       </section>
@@ -307,7 +307,7 @@ export default function ContactUsPage() {
                 Prefer to self-serve?
               </h3>
               <p style={{ fontSize: 12, color: HOME.subtext, margin: '0 0 14px', lineHeight: 1.5 }}>
-                Try the app or compare plans — no call needed.
+                Try the app or compare plans. No call needed.
               </p>
               <a
                 href="https://app.nexthireconsulting.com"
@@ -321,11 +321,11 @@ export default function ContactUsPage() {
                   padding: '11px 18px',
                   borderRadius: 9999,
                   background: HOME.ctaMint,
-                  color: HOME.dark,
+                  color: '#ffffff',
                   fontSize: FONT.sm,
                   fontWeight: WEIGHT.bold,
                   textDecoration: 'none',
-                  boxShadow: '0 4px 14px rgba(29, 233, 182, 0.35)',
+                  boxShadow: 'none',
                   marginBottom: 12,
                 }}
               >
@@ -350,12 +350,11 @@ export default function ContactUsPage() {
       </section>
 
       <DualActionCTA
-        leftTitle="GET STARTED"
-        leftSubtitle="Build a team that wins"
+        leftSubtitle="Build a team that wins."
+        leftDesc="AI agents source, screen and reach out, so your team only meets finalists."
         leftLabel="Start hiring free"
         leftHref="https://app.nexthireconsulting.com"
-        rightTitle="TALK TO AN EXPERT"
-        rightSubtitle="Let our team walk you through the platform"
+        rightSubtitle="Prefer a walkthrough?"
         rightLabel="Book a demo"
         rightHref="/contact-us"
       />

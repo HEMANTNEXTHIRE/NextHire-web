@@ -54,7 +54,7 @@ export function MagicText({ text, fontSize = FONT.sectionClamp }: MagicTextProps
         padding:       0,
         margin:        0,
         fontSize,
-        fontFamily:    "'Droid Serif', Georgia, 'Times New Roman', serif",
+        fontFamily:    "'Inter', system-ui, -apple-system, sans-serif",
         fontWeight:    400,
         letterSpacing: '-1.2px',
       }}

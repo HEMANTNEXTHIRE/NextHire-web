@@ -1,50 +1,55 @@
 import type { Metadata } from 'next'
 import HeroSection from '@/components/sections/HeroSection'
-import RoleLifecycleSection from '@/components/sections/RoleLifecycleSection'
-import HowItWorksSection from '@/components/sections/HowItWorksSection'
-import ProductPillarsSection from '@/components/sections/ProductPillarsSection'
-import ResumeBuilderShowcase from '@/components/sections/ResumeBuilderShowcase'
-import HireSection from '@/components/sections/HireSection'
+import AgentStory from '@/components/sections/AgentStory'
+import MoreTools from '@/components/sections/MoreTools'
+import BeHonest from '@/components/sections/BeHonest'
+import ForEveryone from '@/components/sections/ForEveryone'
+import CoachSection from '@/components/sections/CoachSection'
+import { PhoneJourney } from '@/components/phone/PhoneJourney'
 import AccordionFaq from '@/components/ui/AccordionFaq'
 import DualActionCTA from '@/components/ui/DualActionCTA'
 
 const HOME_FAQS = [
   {
-    question: 'How is this different from just applying myself?',
-    answer: 'The agent applies to 40× more roles than humanly possible, discovers opportunities that are never publicly posted, and reaches out directly to the hiring manager at the same time, bypassing the ATS black hole altogether.',
+    question: 'What does NextHire actually do?',
+    answer: 'It finds jobs that fit your profile, straight from company career sites, best match first. You swipe through them. For the jobs you pick, it fills in the application on the company\'s own site, and it can email the recruiters and hiring managers there from your Gmail.',
   },
   {
-    question: 'Is the outreach really from my email?',
-    answer: 'Yes. Emails are sent from your own Gmail identity using Google APIs, and replies come straight to your inbox. Recruiter contacts are never publicly exposed. This approach is CASA Level 3 certified.',
+    question: 'Is the email really sent from my Gmail?',
+    answer: 'Yes. You connect your Gmail once, and every email goes out from your own address with your resume attached. Replies come to your inbox. Up to three follow-ups go out at no cost, and they stop as soon as someone replies.',
+  },
+  {
+    question: 'Will it send anything I did not choose?',
+    answer: 'No. It applies only to the jobs you pick and emails only the people you pick. If a form asks something only you know, it stops and asks you, then remembers your answer for the next form.',
+  },
+  {
+    question: 'Which sites can it apply on?',
+    answer: 'Company career sites and the hiring systems behind them, such as Workday, Greenhouse, Lever and Ashby, with more added all the time. Job board listings are applied to in your own Chrome with the NextHire extension.',
   },
   {
     question: 'When do I pay?',
-    answer: 'You pay upfront for a monthly or quarterly plan, and each action uses credits from one shared balance. There are no success fees and no hidden charges, and plans never renew by themselves.',
+    answer: 'You can start free. After that you pay upfront for a monthly or quarterly plan, and each action uses credits from one shared balance: 4 for an application, 8 for an email. There are no success fees, and plans never renew by themselves.',
   },
   {
-    question: 'What roles and industries does this work for?',
-    answer: 'Whether you are in tech, product, design, finance, marketing, or operations, the platform has you covered. The outreach and application approach is customised to fit your industry and where you are in your career.',
-  },
-  {
-    question: 'How long until I see results?',
-    answer: 'Most users see their first outreach replies within 48–72 hours. Interview calls typically start appearing in the first 2 weeks. Offers typically come within 4–8 weeks depending on role seniority.',
+    question: 'Does it work outside India?',
+    answer: 'Yes. You pay in rupees in India and in dollars elsewhere, and the search covers company career sites in India, the US, the UK and beyond. The app is in English.',
   },
 ]
 
 export const metadata: Metadata = {
-  title: 'NextHire | Your AI Job Search Agent. Get Hired Faster',
+  title: 'NextHire | Swipe Right on Your Next Job',
   description:
-    'Escape the apply and pray cycle. AI scans millions of jobs, applies on your behalf, and introduces you to hiring managers directly',
+    'NextHire finds jobs on company career sites. Swipe right and it applies for you, then emails the recruiters from your own Gmail. Start free.',
   openGraph: {
-    title: 'NextHire | Your AI Job Search Agent',
+    title: 'NextHire | Swipe Right on Your Next Job',
     description:
-      'Escape the apply and pray cycle. AI scans millions of jobs, applies on your behalf, and introduces you to hiring managers directlty',
+      'Swipe right and NextHire applies for you, then emails the recruiters from your own Gmail. Start free.',
     url: 'https://www.nexthireconsulting.com',
   },
   twitter: {
-    title: 'NextHire | Your AI Job Search Agent',
+    title: 'NextHire | Swipe Right on Your Next Job',
     description:
-      'Escape the apply and pray cycle. AI scans millions of jobs, applies on your behalf, and introduces you to hiring managers directly',
+      'Swipe right and NextHire applies for you, then emails the recruiters from your own Gmail. Start free.',
   },
   alternates: {
     canonical: 'https://www.nexthireconsulting.com',
@@ -68,30 +73,33 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      {/* 1. Hero — tagline, CTAs, stats + mission statement */}
+      {/* 1–3 share one phone: it glides from the hero into each section */}
+      <PhoneJourney>
+      {/* 1. Hero: the promise and the Email Agent deck */}
       <HeroSection />
 
-      {/* 2. Role showcase — sticky card + scrolling content items */}
-      <RoleLifecycleSection />
+      {/* 2. Be honest: apply, wait, an empty inbox, then replies */}
+      <BeHonest />
 
-      {/* 3. How the Agent Works — 4-step flow with platform mockup */}
-      <HowItWorksSection />
+      {/* 3. The agent, one phone: finds, you swipe, applies, emails, follows up */}
+      <AgentStory />
 
-      {/* 4. Why NextHire wins — pre-posting access, velocity, mastery, pipeline */}
-      <ProductPillarsSection />
+      {/* 4. One more thing: the phone becomes a laptop for Interview Coach */}
+      <CoachSection />
+      </PhoneJourney>
 
-      {/* 5. Product showcases — Resume Builder, AI Auto Apply, Interview Coach */}
-      <ResumeBuilderShowcase />
+      {/* 6. Who it is for */}
+      <ForEveryone />
 
-      {/* 4. Full feature suite — 6 AI-powered tools */}
-      <HireSection />
+      {/* 7. The other tools, one line each */}
+      <MoreTools />
 
-      {/* 7. FAQ — negative margin pulls it over the HireSection spacer dead zone */}
-      <section id="home-faq" style={{ background: '#ffffff', padding: 'clamp(72px, 10vw, 100px) 0', marginTop: 'clamp(-500px, -55vh, -300px)', position: 'relative', zIndex: 2 }}>
-        <AccordionFaq title="Frequently asked questions" items={HOME_FAQS} />
+      {/* 8. FAQ */}
+      <section id="home-faq" style={{ background: '#ffffff', padding: 'clamp(72px, 10vw, 100px) 0' }}>
+        <AccordionFaq title="Questions" items={HOME_FAQS} />
       </section>
 
-      {/* 8. Dual CTA: Get Started / Talk to an Expert */}
+      {/* 7. Dual CTA: Get Started / Talk to an Expert */}
       <DualActionCTA />
     </>
   )

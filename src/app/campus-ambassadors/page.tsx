@@ -338,7 +338,7 @@ export default function CampusAmbassadorsPage() {
               <span>Founding cohort · 2026</span>
             </div>
 
-            <h1
+            <h1 className="nh-display"
               style={{
                 color: DARK_TEXT,
                 fontSize: 'clamp(34px, 7vw, 84px)',
@@ -389,7 +389,7 @@ export default function CampusAmbassadorsPage() {
             </div>
 
             <h2 style={{
-              fontFamily: "'Droid Serif', Georgia, serif",
+              fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
               fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 400, lineHeight: 1.2,
               letterSpacing: '-0.8px', color: DARK_PANEL, margin: '18px 0 12px',
             }}>
@@ -469,13 +469,12 @@ export default function CampusAmbassadorsPage() {
                 <div
                   style={{
                     display: 'inline-block',
-                    fontSize: 16, fontWeight: WEIGHT.semi, lineHeight: '24px',
-                    color: '#424d53', textTransform: 'uppercase',
-                    background: '#E8E9EA', borderRadius: 10,
-                    padding: '8px 18px', marginBottom: 18,
+                    fontSize: 13, fontWeight: WEIGHT.semi, lineHeight: '20px',
+                    color: '#2e7d4f', letterSpacing: '0.02em',
+                    marginBottom: 18,
                   }}
                 >
-                  {String(i + 1).padStart(2, '0')} &nbsp; {p.tag}
+                  {String(i + 1).padStart(2, '0')} · {p.tag.charAt(0) + p.tag.slice(1).toLowerCase()}
                 </div>
 
                 <h3
@@ -630,7 +629,7 @@ export default function CampusAmbassadorsPage() {
                 margin: 0, minHeight: 200,
               }}>
                 <div style={{
-                  fontFamily: "'Droid Serif', Georgia, serif",
+                  fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
                   fontSize: 64, fontWeight: 700, color: '#ffffff', letterSpacing: '-2px', lineHeight: 1,
                 }}>Pro</div>
                 <div className="ca-bento-watch">▷ Unlock</div>
@@ -648,7 +647,7 @@ export default function CampusAmbassadorsPage() {
                 margin: 0, minHeight: 200,
               }}>
                 <div style={{
-                  fontFamily: "'Droid Serif', Georgia, serif",
+                  fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
                   fontSize: 64, fontWeight: 700, color: LIME, letterSpacing: '-2px', lineHeight: 1,
                 }}>Max</div>
                 <div className="ca-bento-logo-overlay" style={{
@@ -866,7 +865,7 @@ export default function CampusAmbassadorsPage() {
               <span>Why this matters</span>
             </div>
             <h2 style={{
-              fontFamily: "'Droid Serif', Georgia, serif",
+              fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
               fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 400, lineHeight: 1.15,
               letterSpacing: '-1px', color: DARK_PANEL, margin: '20px 0 16px',
             }}>
@@ -920,7 +919,7 @@ export default function CampusAmbassadorsPage() {
               <div key={s.label} className="ca-stat-cell">
                 <div style={{
                   display: 'inline-flex', alignItems: 'baseline', gap: 8,
-                  fontFamily: "'Droid Serif', Georgia, serif",
+                  fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
                   fontSize: 'clamp(40px, 5.5vw, 64px)', fontWeight: 700,
                   color: DARK_PANEL, lineHeight: 1, letterSpacing: '-1.6px',
                 }}>
@@ -963,7 +962,7 @@ export default function CampusAmbassadorsPage() {
             </div>
 
             <h2 style={{
-              fontFamily: "'Droid Serif', Georgia, serif",
+              fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
               fontSize: 'clamp(34px, 5vw, 60px)', fontWeight: 400, lineHeight: 1.15,
               letterSpacing: '-1px', color: DARK_PANEL, margin: '22px 0 14px',
             }}>

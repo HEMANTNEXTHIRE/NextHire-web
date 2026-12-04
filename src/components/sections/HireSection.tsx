@@ -769,7 +769,7 @@ export default function HireSection() {
         <div style={{ textAlign: 'center', maxWidth: 760, margin: '0 auto 80px' }}>
           <div style={{ marginBottom: 20, height: 32 }} aria-hidden="true" />
           <h2 style={{
-            fontFamily: "'Droid Serif', Georgia, serif",
+            fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
             fontSize: FONT.sectionClamp,
             fontWeight: 400,
             fontStyle: 'normal',

@@ -169,11 +169,11 @@ export default function CompaniesPageClient() {
     {
       tag: 'FIND TALENT',
       heading: 'Source anyone in seconds.',
-      body: 'Describe the role in plain English. The AI sourcing agent scans 800M+ profiles across 30+ data sources — job boards, professional networks, GitHub, patent databases — building enriched, scored shortlists. Up to 10× faster than manual sourcing.',
+      body: 'Describe the role in plain English. The AI sourcing agent scans 800M+ profiles across 30+ data sources: job boards, professional networks, GitHub, patent databases, building enriched, scored shortlists. Up to 10× faster than manual sourcing.',
       color: C.accentD,
       features: [
         { title: 'Natural-language search', desc: 'No Boolean strings. Just describe who you need and the agent finds them.' },
-        { title: 'Signal-based scoring',    desc: 'Profiles ranked by real signals — skills, impact, tenure, team growth indicators.' },
+        { title: 'Signal-based scoring',    desc: 'Profiles ranked by real signals: skills, impact, tenure, team growth indicators.' },
         { title: 'ATS / CRM export',        desc: 'One-click export to Greenhouse, Lever, Ashby, Workday, and 47 more systems.' },
         { title: 'Candidate enrichment',    desc: 'Verified email, LinkedIn, GitHub, and direct contact data appended automatically.' },
       ],
@@ -222,8 +222,8 @@ export default function CompaniesPageClient() {
     },
     {
       tag: 'SCREEN AT SCALE',
-      heading: 'Interview only the best — automatically.',
-      body: 'Every matched candidate gets a live AI phone screen the moment they apply. Structured questions, automatic scoring, full transcript. Your team receives a ranked shortlist with hire/no-hire signals — zero recruiter hours spent on early screening.',
+      heading: 'Interview only the best, automatically.',
+      body: 'Every matched candidate gets a live AI phone screen the moment they apply. Structured questions, automatic scoring, full transcript. Your team receives a ranked shortlist with hire/no-hire signals, with zero recruiter hours spent on early screening.',
       color: C.accent,
       features: [
         { title: 'AI phone screening',     desc: 'Outbound call triggered on match or application. Structured, role-calibrated questions.' },
@@ -268,7 +268,7 @@ export default function CompaniesPageClient() {
     {
       tag: 'ENGAGE & REACH',
       heading: 'Personalised outreach that actually gets replies.',
-      body: 'The outreach agent writes a context-aware message for every candidate — based on their actual experience, projects, and career signals. Multi-step email and LinkedIn sequences run automatically, with open/reply tracking and smart follow-ups.',
+      body: 'The outreach agent writes a context-aware message for every candidate, based on their actual experience, projects, and career signals. Multi-step email and LinkedIn sequences run automatically, with open/reply tracking and smart follow-ups.',
       color: C.accentD,
       features: [
         { title: 'Per-candidate copy',     desc: 'Each message references real work history and signals from their profile.' },
@@ -288,7 +288,7 @@ export default function CompaniesPageClient() {
           <div style={{ padding: '20px' }}>
             <div style={{ fontSize: FONT.xs, color: C.mid, marginBottom: 4 }}>To: priya@razorpay.com</div>
             <div style={{ fontSize: FONT.sm, color: C.dark, lineHeight: 1.65, padding: '14px 16px', background: NH_PANEL.inner, borderRadius: NH_PANEL.rowR, marginBottom: 14 }}>
-              Hi Priya, I noticed Razorpay&apos;s PM team expanded 22% this quarter — usually a signal you&apos;re scaling a new product surface. I&apos;ve been working with teams at that stage and would love to share what we&apos;ve seen work…
+              Hi Priya, I noticed Razorpay&apos;s PM team expanded 22% this quarter, usually a signal you&apos;re scaling a new product surface. I&apos;ve been working with teams at that stage and would love to share what we&apos;ve seen work…
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
               {[{ n: '64%', l: 'Open rate', c: C.accentD }, { n: '31%', l: 'Reply rate', c: C.green }].map(s => (
@@ -405,12 +405,12 @@ export default function CompaniesPageClient() {
           }}>
             <Reveal delay={0.06}>
               <div style={{ width: '100%', margin: '0 0 28px' }}>
-                <h1 style={{ margin: 0, letterSpacing: '-0.5px', lineHeight: 1.22 }}>
-                  <span style={{ display: 'block', fontSize: 'clamp(30px, 6vw, 72px)', fontWeight: WEIGHT.normal, color: C.dark }}>
+                <h1 className="nh-display" style={{ margin: 0 }}>
+                  <span style={{ display: 'block', color: C.dark }}>
                     Hire the right people
                   </span>
-                  <span style={{ display: 'block', fontSize: 'clamp(30px, 6vw, 72px)', fontWeight: WEIGHT.normal, color: C.dark }}>
-                    In days, not months
+                  <span style={{ display: 'block' }}>
+                    in days, not months.
                   </span>
                 </h1>
               </div>
@@ -418,7 +418,7 @@ export default function CompaniesPageClient() {
 
             <Reveal delay={0.12}>
               <p style={{ color: C.mid, fontSize: 17, lineHeight: 1.72, margin: 0, maxWidth: 560, fontWeight: WEIGHT.normal }}>
-              An AI recruiting platform with sourcing, screening, outreach, and interviewing agents working in parallel so your team only meets pre qualified finalists
+              An AI recruiting platform with sourcing, screening, outreach, and interviewing agents working in parallel, so your team only meets qualified finalists.
               </p>
             </Reveal>
 
@@ -466,7 +466,7 @@ export default function CompaniesPageClient() {
 
           {/* Section header */}
           <div style={{ textAlign: 'center', maxWidth: 760, margin: '0 auto 80px' }}>
-            <h2 style={{ fontFamily: "'Droid Serif', Georgia, serif", fontSize: FONT.sectionClamp, fontWeight: 400, margin: '0 0 20px', lineHeight: 1.2, letterSpacing: '-1.2px' }}>
+            <h2 style={{ fontFamily: "'Inter', system-ui, -apple-system, sans-serif", fontSize: FONT.sectionClamp, fontWeight: 400, margin: '0 0 20px', lineHeight: 1.2, letterSpacing: '-1.2px' }}>
               Five agents. One pipeline.
             </h2>
           </div>
@@ -504,15 +504,15 @@ export default function CompaniesPageClient() {
                   {/* Tag badge — "01 FIND TALENT" */}
                   <div style={{
                     display: 'inline-block',
-                    fontSize: '16px', fontWeight: WEIGHT.semi, letterSpacing: '0px',
-                    lineHeight: '24px', color: '#424d53',
-                    textTransform: 'uppercase' as const,
-                    background: '#E8E9EA',
-                    borderRadius: '10px',
-                    padding: '8px 18px',
+                    fontSize: '13px', fontWeight: WEIGHT.semi, letterSpacing: '0.02em',
+                    lineHeight: '20px', color: '#2e7d4f',
+                    textTransform: 'none' as const,
+                    background: 'transparent',
+                    borderRadius: 0,
+                    padding: 0,
                     marginBottom: 18,
                   }}>
-                    {String(i + 1).padStart(2, '0')} &nbsp; {feat.tag}
+                    {String(i + 1).padStart(2, '0')} · {feat.tag.charAt(0) + feat.tag.slice(1).toLowerCase()}
                   </div>
 
                   {/* Heading */}

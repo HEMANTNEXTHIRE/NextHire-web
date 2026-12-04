@@ -180,7 +180,7 @@ function PerformanceVisual() {
               </div>
             </div>
             <div style={{
-              fontFamily: "'Droid Serif', Georgia, serif",
+              fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
               fontSize: 26, fontWeight: 700, color: ACCENT_GREEN,
               letterSpacing: '-0.6px', lineHeight: 1,
             }}>

@@ -9,6 +9,7 @@ import CalInit from '@/components/CalInit'
 import FinSheet from '@/components/ui/FinSheet'
 import { CANDIDATE_TIERS, tierPrice } from '@/lib/pricing'
 import '@/styles/globals.css'
+import '@/styles/system.css'
 
 const SOCIAL_PROFILES = [
   'https://x.com/Nexthire_',
@@ -116,6 +117,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        {/* Signed in to the app? The homepage sends you straight there, before it paints.
+            The app sets nh_signed_in=1 on .nexthireconsulting.com at login (no token in it) and
+            clears it at logout. A link with ?stay=1 keeps you here for the visit. The app checks the
+            session first and sends you back here (with ?stay=1) if it has run out. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var q=location.search;if(/[?&]stay=1/.test(q)){sessionStorage.setItem('nh_stay','1');return}if(sessionStorage.getItem('nh_stay'))return;var p=location.pathname;if(p!=='/'&&p!=='/index.html')return;if(!/(?:^|;\\s*)nh_signed_in=1(?:;|$)/.test(document.cookie))return;location.replace('https://app.nexthireconsulting.com/?from=www'+(q?'&'+q.slice(1):''))}catch(e){}})();`,
+          }}
+        />
         {/* Schema.org — SoftwareApplication */}
         <script
           type="application/ld+json"
@@ -158,11 +168,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           data-fs-cc-debug="false"
         />
 
-        {/* Google Fonts — Inter + Droid Serif (hero serif) */}
+        {/* Google Fonts: Inter, with its optical-size axis so large text uses the display cut */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700&family=Droid+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&display=swap"
           rel="stylesheet"
         />
 

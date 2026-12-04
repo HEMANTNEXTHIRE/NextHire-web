@@ -34,5 +34,5 @@ export const WEIGHT = {
 
 export const FONT_FAMILY = "'Inter', system-ui, -apple-system, sans-serif"
 
-/** Droid Serif serif stack — use for all hero/display headings */
-export const SERIF = "'Droid Serif', Georgia, 'Times New Roman', serif"
+/** Display stack: Inter (the site uses one typeface). Kept as SERIF so older imports still work. */
+export const SERIF = "'Inter', system-ui, -apple-system, sans-serif"

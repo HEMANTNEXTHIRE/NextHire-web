@@ -1,785 +1,193 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import Link from 'next/link'
-import { FONT, WEIGHT } from '@/constants/typography'
+import { useEffect, useState } from 'react'
 import AccordionFaq from '@/components/ui/AccordionFaq'
-import PricingPlanTabs from '@/components/sections/PricingPlanTabs'
-import WithWithoutSection from '@/components/sections/WithWithoutSection'
 import {
-  CANDIDATE_TIERS, PAID_TIERS, CHECKOUT_URL, COUNTRY_URL, CREDIT_PRICES, QUARTERLY_SAVING,
-  coachTimeFor, planFeatures, regionFor, tierCredits, tierPrice, type Region,
+  CANDIDATE_TIERS, PAID_TIERS, CHECKOUT_URL, COUNTRY_URL, CREDIT_PRICES, FREE_PLAN, PLAN_CREDIT_DAYS, QUARTERLY_SAVING,
+  coachTimeFor, regionFor, tierCredits, tierPrice, type BillingCycle, type CandidateTier, type Region,
 } from '@/lib/pricing'
 import { PRICING_FAQS_CANDIDATES } from '@/constants/pricingFaqs'
 
+/* Pricing, in five calm steps: the promise, the plans, what a credit buys, what each
+   plan does, and the questions people ask. Every number comes from src/lib/pricing.ts. */
 
-/* ── Palette ──────────────────────────────────────────────────── */
-const P = {
-  bg:      '#edf5f1',
-  white:   '#ffffff',
-  surface: '#f7faf9',
-  mint:    '#e4f0eb',
-  sage:    '#c8dfd6',
-  border:  '#ddeae4',
-  accent:  '#5fa89e',
-  accentD: '#3d7a72',
-  dark:    '#1a3338',
-  mid:     '#3d5a56',
-  muted:   '#8aada8',
-  green:   '#22c55e',
+const HIGHLIGHT: CandidateTier['id'] = 'lite'
+
+function money(n: number, region: Region) {
+  if (region === 'IN') return `₹${n.toLocaleString('en-IN')}`
+  return `$${n.toFixed(2)}`
 }
 
-/* ── Types ──────────────────────────────────────────────────────── */
-type PricingTab = 'candidates' | 'companies'
-type BillingCycle = 'monthly' | 'quarterly'
-
-/* ── Plan data — sourced from src/lib/pricing.ts (single source of truth) ── */
-const candidatePlans = (region: Region) => CANDIDATE_TIERS.map(t => ({
-  id: t.id,
-  name: t.name,
-  badge: null as string | null,
-  popular: t.id === 'lite',
-  color: t.id === 'free' ? P.muted : t.id === 'lite' ? P.accent : P.accentD,
-  cta: t.id === 'free' ? 'Get started free' : `Start ${t.name}`,
-  ctaHref: CHECKOUT_URL,
-  description: t.description,
-  tagline: t.tagline,
-  icon: t.id === 'free' ? '🔓' : t.id === 'starter' ? '🌱' : t.id === 'lite' ? '⚡' : t.id === 'pro' ? '🚀' : '🔥',
-  inr: t.inr,
-  usd: t.usd,
-  features: planFeatures(t, region).map(label => ({ label, included: true })),
-}))
-
-const COMPANY_PLANS: {
-  id: string; name: string; badge: string | null; color: string;
-  priceLine: string; priceSub: string; cta: string; ctaHref: string;
-  description: string; icon: string;
-  features: { label: string; included: boolean }[];
-}[] = []
-
-/* ── Helpers ───────────────────────────────────────────────────── */
-type PlanBase = ReturnType<typeof candidatePlans>[number]
-
-function priceFmt(plan: PlanBase, cycle: BillingCycle, region: Region) {
-  const isIndia = region === 'IN'
-  const tier = tierPrice(plan, region)
-  const sym  = isIndia ? '₹' : '$'
-  if (tier.monthly === 0) return { display: `${sym}0`, sub: 'One time free credits', note: ' ' }
+function priceFor(tier: CandidateTier, cycle: BillingCycle, region: Region) {
+  const p = tierPrice(tier, region)
+  if (p.monthly === 0) return { main: region === 'IN' ? '₹0' : '$0', per: '', note: 'Free credits, once' }
   if (cycle === 'quarterly') {
-    const q = isIndia ? tier.quarterly.toLocaleString('en-IN') : tier.quarterly.toFixed(2)
-    const t = isIndia ? tier.quarterlyTotal.toLocaleString('en-IN') : tier.quarterlyTotal.toFixed(2)
-    return { display: `${sym}${q}`, sub: '/mo · billed quarterly', note: `${sym}${t} every 3 months, credits arrive monthly` }
+    return { main: money(p.quarterly, region), per: '/month', note: `${money(p.quarterlyTotal, region)} every 3 months` }
   }
-  const m = isIndia ? tier.monthly.toLocaleString('en-IN') : tier.monthly.toFixed(2)
-  return { display: `${sym}${m}`, sub: '/mo · billed monthly', note: ' ' }
+  return { main: money(p.monthly, region), per: '/month', note: 'Billed monthly' }
 }
 
-
-/* ── Hero palette ──────────────────────────────────────────────── */
-const HOME = {
-  bg: '#ffffff',
-  dark: '#132128',
-  accent: '#338632',
-  subtext: '#6b7280',
-  muted: '#9ca3af',
-  hairline: '#e5e7eb',
+function featuresFor(tier: CandidateTier, region: Region): string[] {
+  if (tier.id === 'free') {
+    return [
+      `${FREE_PLAN.applications} applications`,
+      `${FREE_PLAN.outreachEmails} recruiter emails`,
+      `${FREE_PLAN.resumes} resume and ${FREE_PLAN.coverLetters} cover letter`,
+      'A short Interview Coach trial',
+    ]
+  }
+  const c = tierCredits(tier, region)
+  return [
+    `${c.toLocaleString('en-US')} credits a month`,
+    `Up to ${Math.floor(c / CREDIT_PRICES.autoApply).toLocaleString('en-US')} applications`,
+    `or ${Math.floor(c / CREDIT_PRICES.outreach).toLocaleString('en-US')} recruiter emails`,
+    'Every tool included',
+  ]
 }
 
-/* ── What credits buy ──────────────────────────────────────────── */
 const CREDIT_ROWS = [
-  {
-    label: 'Auto Apply',
-    cost: `${CREDIT_PRICES.autoApply} credits an application`,
-    note: 'Charged when the application is submitted, or when it stops because it needs details only you have. Failed, closed and cancelled runs are free.',
-  },
-  {
-    label: 'Outreach',
-    cost: `${CREDIT_PRICES.outreach} credits an email`,
-    note: 'Given back if the email bounces.',
-  },
-  {
-    label: 'AI tools',
-    cost: `${CREDIT_PRICES.aiTool} credit a use`,
-    note: 'Résumé tailoring, building, matching and fixes, cover letters, and LinkedIn or Naukri profile analysis.',
-  },
-  {
-    label: 'Interview Coach',
-    cost: 'Priced by use',
-    note: `Voice is ${CREDIT_PRICES.coachVoicePerMinute} credits a minute; AI answers are priced by length and model (Luna cheapest, Opus most).`,
-  },
-  {
-    label: 'Always free',
-    cost: '0 credits',
-    note: 'Onboarding, job search, application status checks and help chat.',
-  },
+  { label: 'An application', cost: `${CREDIT_PRICES.autoApply} credits`, note: 'Charged when it is submitted, or when it stops to ask you something. Failed and closed jobs cost nothing.' },
+  { label: 'A recruiter email', cost: `${CREDIT_PRICES.outreach} credits`, note: 'Given back if the email bounces. Up to three follow-ups are free.' },
+  { label: 'An AI tool', cost: `${CREDIT_PRICES.aiTool} credit`, note: 'Tailoring or building a resume, a cover letter, a LinkedIn or Naukri profile review.' },
+  { label: 'Interview Coach', cost: `${CREDIT_PRICES.coachVoicePerMinute} credits a minute`, note: 'For voice. Written answers are priced by length.' },
+  { label: 'Searching and tracking', cost: 'Free', note: 'Job search, application status and help chat never use credits.' },
 ]
 
-/* ── Panel constants — used by ROI / table sections below ─────── */
+const PLAN_ROWS: Array<{ label: string; value: (c: number) => string }> = [
+  { label: 'Credits a month', value: (c) => c.toLocaleString('en-US') },
+  { label: 'Applications', value: (c) => Math.floor(c / CREDIT_PRICES.autoApply).toLocaleString('en-US') },
+  { label: 'Recruiter emails', value: (c) => Math.floor(c / CREDIT_PRICES.outreach).toLocaleString('en-US') },
+  { label: 'Interview Coach voice', value: (c) => coachTimeFor(c) },
+]
 
-
-const STYLES = `
-.nh-plans-grid-4 {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-@media (min-width: 640px) {
-  .nh-plans-grid-4 { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-}
-@media (min-width: 1024px) {
-  .nh-plans-grid-4 { grid-template-columns: repeat(3, 1fr); gap: 20px; }
-}
-@media (min-width: 1280px) {
-  .nh-plans-grid-4 { grid-template-columns: repeat(5, 1fr); gap: 16px; }
-}
-.nh-plans-grid-2 {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-@media (min-width: 640px) {
-  .nh-plans-grid-2 { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-}
-.nh-plans-section-label {
-  font-size: 15px;
-  font-weight: 500;
-  color: #6b7280;
-  letter-spacing: -0.04em;
-  line-height: 1.3;
-  margin: 0 0 20px;
-  text-align: center;
-}
-@media (min-width: 1280px) {
-  .nh-plans-section-label { text-align: left; font-size: 24px; margin-bottom: 40px; }
-}
-.nh-plan-cta:hover { opacity: 0.88; }
-.faq-item { transition: background 0.15s ease; }
-.faq-item:hover { background: #f9fafb; }
-@keyframes pSlideUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-`
-
-/* ── Per-tier card themes ─────────────────────────────────────── */
-const CARD_THEMES: Record<string, {
-  bg: string; border: string; badgeBg: string; badgeColor: string;
-  nameColor: string; descColor: string; priceColor: string; priceMuted: string;
-  ctaBg: string; ctaColor: string; ctaBorder: string;
-  divider: string; labelColor: string; featureColor: string; checkColor: string;
-}> = {
-  free: {
-    bg: '#f9faf9',
-    border: '1px solid rgba(19,33,40,0.12)',
-    badgeBg: 'rgba(19,33,40,0.07)',
-    badgeColor: '#6b7280',
-    nameColor: '#132128',
-    descColor: '#6b7280',
-    priceColor: '#132128',
-    priceMuted: '#9ca3af',
-    ctaBg: 'transparent',
-    ctaColor: '#132128',
-    ctaBorder: '1.5px solid rgba(19,33,40,0.28)',
-    divider: 'rgba(19,33,40,0.10)',
-    labelColor: '#9ca3af',
-    featureColor: 'rgba(19,33,40,0.62)',
-    checkColor: '#5fa89e',
-  },
-  starter: {
-    bg: '#f4faf7',
-    border: '1px solid rgba(46,125,79,0.22)',
-    badgeBg: 'rgba(46,125,79,0.10)',
-    badgeColor: '#2e7d4f',
-    nameColor: '#132128',
-    descColor: '#4b5563',
-    priceColor: '#132128',
-    priceMuted: '#6b7280',
-    ctaBg: 'transparent',
-    ctaColor: '#132128',
-    ctaBorder: '1.5px solid rgba(19,33,40,0.28)',
-    divider: 'rgba(19,33,40,0.10)',
-    labelColor: '#6b7280',
-    featureColor: 'rgba(19,33,40,0.68)',
-    checkColor: '#338632',
-  },
-  lite: {
-    bg: '#e8f5ee',
-    border: '1.5px solid rgba(46,125,79,0.45)',
-    badgeBg: 'rgba(46,125,79,0.14)',
-    badgeColor: '#2e7d4f',
-    nameColor: '#132128',
-    descColor: '#4b5563',
-    priceColor: '#132128',
-    priceMuted: '#6b7280',
-    ctaBg: '#338632',
-    ctaColor: '#ffffff',
-    ctaBorder: 'none',
-    divider: 'rgba(19,33,40,0.12)',
-    labelColor: '#6b7280',
-    featureColor: 'rgba(19,33,40,0.68)',
-    checkColor: '#338632',
-  },
-  pro: {
-    bg: '#eef7f3',
-    border: '1px solid rgba(46,125,79,0.28)',
-    badgeBg: 'rgba(61,122,114,0.12)',
-    badgeColor: '#3d7a72',
-    nameColor: '#132128',
-    descColor: '#4b5563',
-    priceColor: '#132128',
-    priceMuted: '#6b7280',
-    ctaBg: '#132128',
-    ctaColor: '#ffffff',
-    ctaBorder: 'none',
-    divider: 'rgba(19,33,40,0.10)',
-    labelColor: '#6b7280',
-    featureColor: 'rgba(19,33,40,0.68)',
-    checkColor: '#2e7d4f',
-  },
-  max: {
-    bg: '#132128',
-    border: '1px solid rgba(95,168,158,0.20)',
-    badgeBg: 'rgba(255,255,255,0.10)',
-    badgeColor: '#5fa89e',
-    nameColor: 'rgba(255,255,255,0.55)',
-    descColor: 'rgba(255,255,255,0.40)',
-    priceColor: '#ffffff',
-    priceMuted: 'rgba(255,255,255,0.40)',
-    ctaBg: 'rgba(255,255,255,0.90)',
-    ctaColor: '#132128',
-    ctaBorder: 'none',
-    divider: 'rgba(255,255,255,0.10)',
-    labelColor: 'rgba(255,255,255,0.38)',
-    featureColor: 'rgba(255,255,255,0.72)',
-    checkColor: '#5fa89e',
-  },
-}
-
-/* ════════════════════════════════════════════════════════════════
-   MAIN COMPONENT
-════════════════════════════════════════════════════════════════ */
 export default function PricingPageClient() {
-  const tab: PricingTab = 'candidates'
   const [cycle, setCycle] = useState<BillingCycle>('monthly')
   const [region, setRegion] = useState<Region>('US')
-  const plans = candidatePlans(region)
 
   useEffect(() => {
-    // The app's backend looks the visitor up on IPinfo, the same as checkout does.
+    /* The app's backend looks the visitor up on IPinfo, the same lookup checkout uses */
     fetch(COUNTRY_URL)
-      .then(r => r.json())
+      .then((r) => r.json())
       .then((d: { country?: string; band?: string }) => setRegion(regionFor(d.country, d.band)))
-      .catch(() => {/* default USD */})
+      .catch(() => { /* stay on dollars */ })
   }, [])
 
   return (
-    <div style={{ background: '#ffffff', minHeight: '100vh', fontFamily: "'Inter', system-ui, sans-serif" }}>
-      <style suppressHydrationWarning>{STYLES}</style>
-
-      {/* ════════════════════════════════════════════════════════
-          PRICING HERO + PLANS & BILLING
-      ════════════════════════════════════════════════════════ */}
-      <section id="pricing-hero" style={{ background: HOME.bg, position: 'relative', overflow: 'hidden' }}>
-        <div style={{ maxWidth: 900, margin: '0 auto', padding: '120px clamp(20px, 5vw, 40px) 0', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
-
-
-          {/* H1 */}
-          <div style={{ width: '100%', margin: '0 0 24px' }}>
-            <h1 style={{ fontFamily: "'Droid Serif', Georgia, serif", margin: 0, letterSpacing: '-1.9px', lineHeight: 1.1, fontSynthesis: 'none' }}>
-              <span style={{ display: 'block', fontSize: 'clamp(36px, 6vw, 76px)', fontWeight: 500, color: HOME.dark }}>Pick your plan</span>
-              <span style={{ display: 'block', fontSize: 'clamp(36px, 6vw, 76px)', fontWeight: 500, color: HOME.dark }}>Start in minutes</span>
-            </h1>
-          </div>
-
-          {/* Description */}
-          <p style={{ color: HOME.subtext, fontSize: 17, lineHeight: 1.7, margin: 0, maxWidth: 520, fontWeight: WEIGHT.normal, letterSpacing: '-0.2px' }}>
-            Whether you&apos;re a professional landing your next role or a company building your next team, there&apos;s a plan built for you.
+    <div className="nh-pr">
+      {/* 1. The promise */}
+      <section className="nh-pr__hero">
+        <div className="nh-container nh-pr__heroin">
+          <h1 className="nh-pr__title">Pay for what you use.</h1>
+          <p className="nh-pr__sub">
+            Every plan unlocks every tool. Plans differ only in how many credits you get each month, and none of them renew by themselves.
           </p>
-
-          {/* Plans & billing label + toggles */}
-          <div style={{ marginTop: 56, paddingTop: 8, width: '100%' }}>
-<div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
-
-          {/* Billing toggle: Monthly / Quarterly */}
-          <div className="nh-billing-toggle" style={{
-              display: 'inline-flex',
-              borderRadius: 9999,
-              background: '#efefef',
-              padding: 5,
-              gap: 0,
-            }}>
-              {(['monthly', 'quarterly'] as BillingCycle[]).map(c => (
-                <button
-                  key={c}
-                  type="button"
-                  className="nh-billing-btn"
-                  aria-pressed={cycle === c}
-                  onClick={() => setCycle(c)}
-                  style={{
-                    position: 'relative',
-                    borderRadius: 9999,
-                    padding: '14px 52px',
-                    fontSize: 17,
-                    fontWeight: cycle === c ? WEIGHT.bold : WEIGHT.normal,
-                    border: 'none',
-                    cursor: 'pointer',
-                    background: cycle === c ? '#ffffff' : 'transparent',
-                    outline: 'none',
-                    transition: 'background 0.18s ease, box-shadow 0.18s ease',
-                    letterSpacing: '-0.3px',
-                    color: cycle === c ? '#111827' : '#9ca3af',
-                    boxShadow: cycle === c ? '0 2px 12px rgba(0,0,0,0.10)' : 'none',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 10,
-                    whiteSpace: 'nowrap' as const,
-                  }}
-                >
-                  {c === 'monthly' ? 'Monthly' : 'Quarterly'}
-                  {c === 'quarterly' && (
-                    <span className="nh-billing-badge" style={{
-                      fontSize: 13,
-                      fontWeight: WEIGHT.semi,
-                      color: cycle === 'quarterly' ? '#166534' : '#9ca3af',
-                      background: cycle === 'quarterly' ? '#dcfce7' : '#e5e7eb',
-                      borderRadius: 9999,
-                      padding: '3px 10px',
-                      letterSpacing: '0px',
-                      transition: 'background 0.18s ease, color 0.18s ease',
-                    }}>
-                      {QUARTERLY_SAVING}
-                    </span>
-                  )}
-                </button>
-              ))}
-            </div>
-
-            </div>{/* end flex column */}
-          </div>{/* end Plans & billing wrapper */}
-        </div>{/* end maxWidth 900 hero wrapper */}
-
-        {/* ── Plan grids ── */}
-        <div style={{ maxWidth: 1320, margin: '0 auto', padding: '0 clamp(20px, 2.5vw, 30px) 80px' }}>
-
-          {/* Candidate plans */}
-          {tab === 'candidates' && (
-            <div>
-              <h3 className="nh-plans-section-label"></h3>
-              <div className="nh-plans-grid-4">
-                {plans.map(plan => {
-                  const p = priceFmt(plan, cycle, region)
-                  const t = CARD_THEMES[plan.id] ?? CARD_THEMES.free
-                  return (
-                    <div
-                      key={plan.id}
-                      style={{
-                        background: t.bg,
-                        borderRadius: 20,
-                        border: t.border,
-                        padding: '28px 24px 32px',
-                        display: 'flex',
-                        flexDirection: 'column',
-                      }}
-                    >
-                      {/* Badge */}
-                      {plan.badge && (
-                        <div style={{ marginBottom: 10 }}>
-                          <span style={{
-                            fontSize: 11, fontWeight: 700, letterSpacing: '0.7px',
-                            textTransform: 'uppercase',
-                            background: t.badgeBg, color: t.badgeColor,
-                            borderRadius: 9999, padding: '4px 11px',
-                            display: 'inline-block',
-                          }}>
-                            {plan.badge}
-                          </span>
-                        </div>
-                      )}
-
-                      {/* Plan name + description */}
-                      <div style={{ marginBottom: 20 }}>
-                        <div style={{
-                          fontSize: 18, fontWeight: 600, color: t.nameColor,
-                          letterSpacing: '-0.4px', lineHeight: 1, marginBottom: 6,
-                        }}>
-                          {plan.name}
-                        </div>
-                        <div style={{ fontSize: 13, color: t.descColor, lineHeight: 1.4, letterSpacing: '-0.1px' }}>
-                          {plan.description}
-                        </div>
-                      </div>
-
-                      {/* Price */}
-                      <div style={{ marginBottom: 4 }}>
-                        <span style={{
-                          fontSize: 36, fontWeight: 700, color: t.priceColor,
-                          letterSpacing: '-0.04em', lineHeight: 1,
-                        }}>
-                          {p.display}
-                        </span>
-                        {plan.usd.monthly > 0 && (
-                          <span style={{ fontSize: 15, color: t.priceMuted, marginLeft: 4 }}>
-                            /month
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Billing note — invisible placeholder preserves height */}
-                      <div style={{
-                        fontSize: 12, color: t.priceMuted, lineHeight: 1.4,
-                        marginBottom: 20,
-                        visibility: p.note.trim() === '' ? 'hidden' : 'visible',
-                      }}>
-                        {p.note.trim() === '' ? ' ' : p.note}
-                      </div>
-
-                      {/* CTA */}
-                      <a
-                        href={plan.ctaHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="nh-plan-cta"
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          width: '100%',
-                          padding: '13px 0',
-                          borderRadius: 40,
-                          border: t.ctaBorder,
-                          background: t.ctaBg,
-                          color: t.ctaColor,
-                          fontSize: 15,
-                          fontWeight: 600,
-                          textDecoration: 'none',
-                          letterSpacing: '-0.3px',
-                          marginBottom: 22,
-                          boxSizing: 'border-box',
-                          transition: 'opacity 0.15s ease',
-                        }}
-                      >
-                        {plan.cta}
-                      </a>
-
-                      {/* Divider */}
-                      <div style={{ height: 1, background: t.divider, marginBottom: 14, flexShrink: 0 }} />
-
-                      {/* Key features label */}
-                      <div style={{
-                        fontSize: 11, fontWeight: 600, letterSpacing: '0.8px',
-                        textTransform: 'uppercase', color: t.labelColor,
-                        marginBottom: 12,
-                      }}>
-                        Key features
-                      </div>
-
-                      {/* Feature list */}
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
-                        {plan.features.map(f => (
-                          <div key={f.label} style={{ display: 'flex', alignItems: 'flex-start', gap: 9 }}>
-                            {f.included ? (
-                              <svg width="14" height="10" viewBox="0 0 14 10" fill="none" style={{ flexShrink: 0, marginTop: 4 }}>
-                                <path d="M1.5 5L5 8.5L12.5 1.5" stroke={t.checkColor} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-                              </svg>
-                            ) : (
-                              <span style={{ color: t.priceMuted, fontSize: 14, lineHeight: 1, flexShrink: 0, marginTop: 3 }}>–</span>
-                            )}
-                            <span style={{
-                              fontSize: 14, fontWeight: 400, lineHeight: 1.45,
-                              letterSpacing: '-0.2px', color: t.featureColor,
-                            }}>
-                              {f.label}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* Company plans — removed */}
-          {false && (
-            <div>
-              <h3 className="nh-plans-section-label"></h3>
-              <div className="nh-plans-grid-2" style={{ maxWidth: 860, margin: '0 auto' }}>
-                {COMPANY_PLANS.map(plan => {
-                  const isDark = plan.id === 'enterprise'
-                  return (
-                    <div
-                      key={plan.id}
-                      style={{
-                        background: isDark ? '#132128' : '#f9faf9',
-                        borderRadius: 20,
-                        border: isDark ? '1px solid rgba(95,168,158,0.20)' : '1px solid rgba(19,33,40,0.12)',
-                        padding: '28px 24px 32px',
-                        display: 'flex',
-                        flexDirection: 'column',
-                      }}
-                    >
-                      {/* Badge */}
-                      {plan.badge && (
-                        <div style={{ marginBottom: 10 }}>
-                          <span style={{
-                            fontSize: 11, fontWeight: 700, letterSpacing: '0.7px',
-                            textTransform: 'uppercase',
-                            background: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(46,125,79,0.12)',
-                            color: isDark ? '#5fa89e' : '#2e7d4f',
-                            borderRadius: 9999, padding: '4px 11px',
-                            display: 'inline-block',
-                          }}>
-                            {plan.badge}
-                          </span>
-                        </div>
-                      )}
-
-                      {/* Plan name + description */}
-                      <div style={{ marginBottom: 20 }}>
-                        <div style={{
-                          fontSize: 18, fontWeight: 600,
-                          color: isDark ? 'rgba(255,255,255,0.55)' : '#132128',
-                          letterSpacing: '-0.4px', lineHeight: 1, marginBottom: 6,
-                        }}>
-                          {plan.name}
-                        </div>
-                        <div style={{ fontSize: 13, color: isDark ? 'rgba(255,255,255,0.40)' : '#6b7280', lineHeight: 1.4 }}>
-                          {plan.description}
-                        </div>
-                      </div>
-
-                      {/* Price */}
-                      <div style={{ marginBottom: 4 }}>
-                        <span style={{
-                          fontSize: 36, fontWeight: 700,
-                          color: isDark ? '#ffffff' : '#132128',
-                          letterSpacing: '-0.04em', lineHeight: 1,
-                        }}>
-                          {plan.priceLine}
-                        </span>
-                      </div>
-
-                      {/* Price sub */}
-                      <div style={{
-                        fontSize: 12,
-                        color: isDark ? 'rgba(255,255,255,0.40)' : '#9ca3af',
-                        lineHeight: 1.4, marginBottom: 20,
-                      }}>
-                        {plan.priceSub}
-                      </div>
-
-                      {/* CTA */}
-                      {plan.id === 'enterprise' ? (
-                        <Link
-                          href={plan.ctaHref}
-                          className="nh-plan-cta"
-                          style={{
-                            display: 'flex', alignItems: 'center', justifyContent: 'center',
-                            width: '100%', padding: '13px 0', borderRadius: 40,
-                            background: 'rgba(255,255,255,0.90)', color: '#132128',
-                            border: 'none',
-                            fontSize: 15, fontWeight: 600,
-                            textDecoration: 'none', letterSpacing: '-0.3px',
-                            marginBottom: 22, boxSizing: 'border-box',
-                            transition: 'opacity 0.15s ease',
-                          }}
-                        >
-                          {plan.cta}
-                        </Link>
-                      ) : (
-                        <a
-                          href={plan.ctaHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="nh-plan-cta"
-                          style={{
-                            display: 'flex', alignItems: 'center', justifyContent: 'center',
-                            width: '100%', padding: '13px 0', borderRadius: 40,
-                            background: 'transparent', color: '#132128',
-                            border: '1.5px solid rgba(19,33,40,0.28)',
-                            fontSize: 15, fontWeight: 600,
-                            textDecoration: 'none', letterSpacing: '-0.3px',
-                            marginBottom: 22, boxSizing: 'border-box',
-                            transition: 'opacity 0.15s ease',
-                          }}
-                        >
-                          {plan.cta}
-                        </a>
-                      )}
-
-                      {/* Divider */}
-                      <div style={{ height: 1, background: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(19,33,40,0.10)', marginBottom: 14, flexShrink: 0 }} />
-
-                      {/* Key features label */}
-                      <div style={{
-                        fontSize: 11, fontWeight: 600, letterSpacing: '0.8px',
-                        textTransform: 'uppercase',
-                        color: isDark ? 'rgba(255,255,255,0.38)' : '#9ca3af',
-                        marginBottom: 12,
-                      }}>
-                        Key features
-                      </div>
-
-                      {/* Features */}
-                      <div style={{ display: 'grid', gridTemplateColumns: plan.id === 'enterprise' ? '1fr 1fr' : '1fr', gap: '10px 12px', flex: 1 }}>
-                        {plan.features.map(f => (
-                          <div key={f.label} style={{ display: 'flex', alignItems: 'flex-start', gap: 9 }}>
-                            {f.included ? (
-                              <svg width="14" height="10" viewBox="0 0 14 10" fill="none" style={{ flexShrink: 0, marginTop: 4 }}>
-                                <path d="M1.5 5L5 8.5L12.5 1.5" stroke={isDark ? '#5fa89e' : '#2e7d4f'} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-                              </svg>
-                            ) : (
-                              <span style={{ color: isDark ? 'rgba(255,255,255,0.30)' : 'rgba(0,0,0,0.3)', fontSize: 14, lineHeight: 1, flexShrink: 0, marginTop: 3 }}>–</span>
-                            )}
-                            <span style={{
-                              fontSize: 14, fontWeight: 400, lineHeight: 1.45,
-                              letterSpacing: '-0.2px',
-                              color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(19,33,40,0.62)',
-                            }}>
-                              {f.label}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-
-              {/* Trust badges */}
-              <div style={{ textAlign: 'center', marginTop: 36 }}>
-                <div style={{ display: 'flex', gap: 20, justifyContent: 'center', flexWrap: 'wrap' }}>
-                  {['CASA Level 3 certified', 'SOC 2 ready', '50+ ATS integrations', 'Dedicated account manager'].map(t => (
-                    <span key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: FONT.sm, color: P.mid, fontWeight: WEIGHT.semi }}>
-                      <span style={{ color: P.accent, fontSize: FONT.xs }}>✓</span> {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
+          <div className="nh-seg" role="group" aria-label="Billing">
+            {(['monthly', 'quarterly'] as BillingCycle[]).map((c) => (
+              <button key={c} type="button" aria-pressed={cycle === c} className={cycle === c ? 'is-on' : ''} onClick={() => setCycle(c)}>
+                {c === 'monthly' ? 'Monthly' : 'Quarterly'}
+                {c === 'quarterly' && <span className="nh-seg__save">{QUARTERLY_SAVING}</span>}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════
-          WITHOUT vs WITH NEXTHIRE — gravity comparison
-      ══════════════════════════════════════════════════════ */}
-      <WithWithoutSection />
+      {/* 2. The plans */}
+      <section className="nh-pr__plans" aria-label="Plans">
+        <div className="nh-container">
+          <ul className="nh-plans">
+            {CANDIDATE_TIERS.map((tier) => {
+              const p = priceFor(tier, cycle, region)
+              const hi = tier.id === HIGHLIGHT
+              return (
+                <li key={tier.id} className={`nh-plan${hi ? ' is-hi' : ''}`}>
+                  {hi && <span className="nh-plan__flag">Best place to start</span>}
+                  <h2 className="nh-plan__name">{tier.name}</h2>
+                  <p className="nh-plan__desc">{tier.description}</p>
+                  <div className="nh-plan__price">
+                    <span className="nh-plan__amount">{p.main}</span>
+                    {p.per && <span className="nh-plan__per">{p.per}</span>}
+                  </div>
+                  <p className="nh-plan__note">{p.note}</p>
+                  <a
+                    href={CHECKOUT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`nh-btn nh-btn--block ${hi ? 'nh-btn--light' : tier.id === 'free' ? 'nh-btn--secondary' : 'nh-btn--primary'}`}
+                  >
+                    {tier.id === 'free' ? 'Start free' : `Choose ${tier.name}`}
+                  </a>
+                  <ul className="nh-plan__list">
+                    {featuresFor(tier, region).map((f) => (
+                      <li key={f}>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              )
+            })}
+          </ul>
+          <p className="nh-pr__fine">
+            {region === 'IN'
+              ? 'Prices in rupees for India.'
+              : region === 'LOWER_INCOME'
+                ? 'Prices set for your country, in US dollars.'
+                : 'Prices in US dollars.'}{' '}
+            Free credits are once per person. Plan credits last {PLAN_CREDIT_DAYS} days.
+          </p>
+        </div>
+      </section>
 
-      {/* ══════════════════════════════════════════════════════
-          PLAN TABS — Free → Starter → Lite → Pro → Max accordion
-      ══════════════════════════════════════════════════════ */}
-      {tab === 'candidates' && (
-        <section style={{ background: '#ffffff', padding: '80px 0 48px' }}>
-          <div className="nh-container">
-            <PricingPlanTabs
-              plans={plans.map(p => ({ ...p, monthly: p.usd.monthly }))}
-              cycle={cycle}
-            />
+      {/* 3. What a credit buys */}
+      <section className="nh-pr__credits">
+        <div className="nh-container nh-pr__split">
+          <div>
+            <h2 className="nh-pr__h2">What a credit buys.</h2>
+            <p className="nh-pr__lead">One balance, shared across every tool. Spend it however your search needs.</p>
           </div>
-        </section>
-      )}
-
-      {/* ══════════════════════════════════════════════════════
-          WHAT CREDITS BUY + ABOUT HOW MUCH EACH PLAN DOES
-      ══════════════════════════════════════════════════════ */}
-      {tab === 'candidates' && (
-        <section id="pricing-included" style={{ background: '#fbfaf4', padding: '32px 0 90px' }}>
-          <div className="ct-scroll-wrap">
-            <div className="ct-table" style={{ maxWidth: 1320, margin: '0 auto', padding: '0 30px' }}>
-
-              {/* ── What credits buy ── */}
-              <div className="ct-row" style={{ display: 'flex', flexFlow: 'row', alignItems: 'flex-end', gap: 22, paddingBottom: 20 }}>
-                <div className="ct-row-label" style={{ flex: '2 0 0' }}>
-                  <h2 style={{ fontFamily: "'Droid Serif', Georgia, serif", fontSize: 'clamp(22px, 2.8vw, 38px)', fontWeight: 400, color: '#091717', letterSpacing: '-0.042em', lineHeight: 1.15, margin: 0 }}>
-                    What credits buy
-                  </h2>
-                </div>
-                <div className="ct-row-values" style={{ flex: '4 0 0' }}>
-                  <p style={{ margin: 0, fontSize: 15, color: '#3d5a56', lineHeight: 1.5 }}>
-                    Every plan unlocks every tool. Plans differ only in how many credits you get each month.
-                  </p>
-                </div>
+          <dl className="nh-pr__rows">
+            {CREDIT_ROWS.map((r) => (
+              <div key={r.label} className="nh-pr__row">
+                <dt>{r.label}</dt>
+                <dd>
+                  <b>{r.cost}</b>
+                  <span>{r.note}</span>
+                </dd>
               </div>
-              <div style={{ height: 2, background: 'rgba(9,23,23,0.3)' }} />
-              {CREDIT_ROWS.map((row, rowIdx, arr) => (
-                <div key={row.label}>
-                  <div className="ct-row" style={{ display: 'flex', flexFlow: 'row', gap: 22, padding: '22px 0', alignItems: 'stretch' }}>
-                    <div className="ct-row-label" style={{ flex: '2 0 0', display: 'flex', alignItems: 'center' }}>
-                      <span style={{ fontFamily: "'Inter',system-ui,sans-serif", fontSize: 'clamp(14px,1.5vw,18px)', fontWeight: WEIGHT.medium, color: '#091717', letterSpacing: '-0.038em', lineHeight: 1.4 }}>{row.label}</span>
-                    </div>
-                    <div className="ct-row-values" style={{ flex: '4 0 0', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 4, minHeight: 52 }}>
-                      <span style={{ fontFamily: "'Inter',system-ui,sans-serif", fontSize: 'clamp(13px,1.4vw,16px)', fontWeight: WEIGHT.semi, color: P.accentD, letterSpacing: '-0.025em', lineHeight: 1.4 }}>{row.cost}</span>
-                      <span style={{ fontSize: 13, color: '#7a9a96', lineHeight: 1.5 }}>{row.note}</span>
-                    </div>
-                  </div>
-                  {rowIdx < arr.length - 1 && <div style={{ height: 2, background: 'rgba(9,23,23,0.1)' }} />}
-                </div>
-              ))}
+            ))}
+          </dl>
+        </div>
+      </section>
 
-              {/* ── About how much each plan does ── */}
-              <div className="ct-row" style={{ display: 'flex', flexFlow: 'row', alignItems: 'flex-end', gap: 22, padding: '72px 0 20px' }}>
-                <div className="ct-row-label" style={{ flex: '2 0 0' }}>
-                  <h2 style={{ fontFamily: "'Droid Serif', Georgia, serif", fontSize: 'clamp(22px, 2.8vw, 38px)', fontWeight: 400, color: '#091717', letterSpacing: '-0.042em', lineHeight: 1.15, margin: 0 }}>
-                    About how much each plan does
-                  </h2>
-                </div>
-                <div className="ct-row-values" style={{ flex: '4 0 0', display: 'flex', flexFlow: 'row', gap: 12, alignItems: 'flex-end' }}>
-                  {PAID_TIERS.map(tier => (
-                    <div key={tier.id} className="ct-plan-col" style={{ flex: '1 0 0', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 22 }}>
-                      <span className="ct-plan-name" style={{ fontFamily: "'Inter',system-ui,sans-serif", fontSize: 'clamp(16px,1.8vw,22px)', fontWeight: 400, color: '#091717', letterSpacing: '-0.027em', lineHeight: 1.2 }}>{tier.name}</span>
-                      <a className="ct-plan-cta" href={CHECKOUT_URL} style={{ display: 'block', width: '80%', padding: '10px 0', borderRadius: 8, fontSize: 15, fontWeight: 500, letterSpacing: '-0.013em', textDecoration: 'none', textAlign: 'center', background: tier.id === 'pro' ? '#338632' : tier.id === 'max' ? '#091717' : 'transparent', color: tier.id === 'pro' || tier.id === 'max' ? '#fbfaf4' : '#091717', border: tier.id === 'pro' || tier.id === 'max' ? 'none' : '1.5px solid rgba(9,23,23,0.28)', transition: 'opacity 0.15s' }}>Start {tier.name}</a>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div style={{ height: 2, background: 'rgba(9,23,23,0.3)' }} />
-              {([
-                { label: 'Credits a month', value: (c: number) => c.toLocaleString('en-US') },
-                { label: 'Auto Apply applications', value: (c: number) => Math.floor(c / CREDIT_PRICES.autoApply).toLocaleString('en-US') },
-                { label: 'Outreach emails', value: (c: number) => Math.floor(c / CREDIT_PRICES.outreach).toLocaleString('en-US') },
-                { label: 'Interview Coach voice', value: (c: number) => coachTimeFor(c) },
-              ]).map((row, rowIdx, arr) => (
-                <div key={row.label}>
-                  <div className="ct-row" style={{ display: 'flex', flexFlow: 'row', gap: 22, padding: '22px 0', alignItems: 'stretch' }}>
-                    <div className="ct-row-label" style={{ flex: '2 0 0', display: 'flex', alignItems: 'center' }}>
-                      <span style={{ fontFamily: "'Inter',system-ui,sans-serif", fontSize: 'clamp(14px,1.5vw,18px)', fontWeight: WEIGHT.medium, color: '#091717', letterSpacing: '-0.038em', lineHeight: 1.4 }}>{row.label}</span>
-                    </div>
-                    <div className="ct-row-values" style={{ flex: '4 0 0', display: 'flex', flexFlow: 'row', gap: 10, alignItems: 'stretch' }}>
-                      {PAID_TIERS.map(tier => {
-                        const isPro = tier.id === 'pro'
-                        return (
-                          <div key={tier.id} style={{ flex: '1 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 52 }}>
-                            <span style={{ fontFamily: "'Inter',system-ui,sans-serif", fontSize: 'clamp(13px,1.4vw,16px)', fontWeight: isPro ? WEIGHT.semi : 300, color: isPro ? P.accentD : '#3d5a56', letterSpacing: '-0.025em', lineHeight: 1.4, textAlign: 'center' }}>{row.value(tierCredits(tier, region))}</span>
-                          </div>
-                        )
-                      })}
-                    </div>
-                  </div>
-                  {rowIdx < arr.length - 1 && <div style={{ height: 2, background: 'rgba(9,23,23,0.1)' }} />}
-                </div>
+      {/* 4. What each plan does */}
+      <section className="nh-pr__compare">
+        <div className="nh-container">
+          <h2 className="nh-pr__h2">What a month of each plan does.</h2>
+          <p className="nh-pr__lead">If you spent every credit on one tool. Most people use a mix.</p>
+          <div className="nh-cmp" role="table" aria-label="Plans compared">
+            <div className="nh-cmp__row nh-cmp__row--head" role="row">
+              <span role="columnheader" />
+              {PAID_TIERS.map((t) => (
+                <span key={t.id} role="columnheader" className={t.id === HIGHLIGHT ? 'is-hi' : ''}>{t.name}</span>
               ))}
-              <p style={{ margin: '20px 0 0', fontSize: 13, color: '#7a9a96', lineHeight: 1.5 }}>
-                Each line is what a whole month of credits buys on one tool. Most people use a mix, so the credits are shared across all of them.
-              </p>
-
             </div>
+            {PLAN_ROWS.map((row) => (
+              <div key={row.label} className="nh-cmp__row" role="row">
+                <span role="rowheader">{row.label}</span>
+                {PAID_TIERS.map((t) => (
+                  <span key={t.id} role="cell" className={t.id === HIGHLIGHT ? 'is-hi' : ''}>{row.value(tierCredits(t, region))}</span>
+                ))}
+              </div>
+            ))}
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
-      {/* ══════════════════════════════════════════════════════
-          FAQ — AccordionFaq (Luma-style bordered cards)
-      ══════════════════════════════════════════════════════ */}
-      <section id="pricing-faq" style={{ background: '#ffffff', padding: '96px 0' }}>
-        <AccordionFaq
-          title="Frequently asked questions"
-          items={tab === 'candidates' ? PRICING_FAQS_CANDIDATES : [
-            { question: "What's included in 1 sourcing credit?", answer: 'One sourcing credit runs a full AI search query — scanning 800M+ profiles and returning an enriched, scored shortlist of up to 20 candidates for your role.' },
-            { question: 'Can I try before committing to Enterprise?', answer: 'Yes. The Starter plan lets you run one sourcing search and send five outreach emails at no cost. No credit card required.' },
-            { question: 'How is Enterprise pricing structured?', answer: 'Enterprise is custom-priced based on your hiring volume, number of seats, and which agents you need. Talk to our sales team for a tailored quote.' },
-            { question: 'Does Enterprise include all agents?', answer: 'Yes — AI Talent Sourcing, AI Phone Screening, SMS Agent, AI Video Interviewer, and AI Outreach Sequences, plus 50+ ATS/CRM integrations and a dedicated account manager.' },
-          ]}
-        />
+      {/* 5. Questions */}
+      <section id="pricing-faq" className="nh-pr__faq">
+        <AccordionFaq title="Questions" items={PRICING_FAQS_CANDIDATES} />
       </section>
     </div>
   )

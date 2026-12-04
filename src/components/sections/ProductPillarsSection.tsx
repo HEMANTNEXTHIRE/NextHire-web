@@ -331,7 +331,7 @@ export default function ProductPillarsSection() {
             How it works
           </div>
           <h2 style={{
-            fontFamily: "'Droid Serif', Georgia, serif",
+            fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
             fontSize: 'clamp(32px, 4vw, 52px)', fontWeight: 500,
             color: '#132128', margin: '0 0 16px',
             letterSpacing: '-1.1px', lineHeight: 1.15,
@@ -361,7 +361,7 @@ export default function ProductPillarsSection() {
               01 · Pre-posting access
             </div>
             <h3 style={{
-              fontFamily: "'Droid Serif', Georgia, serif",
+              fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
               fontSize: 'clamp(24px, 2.6vw, 34px)', fontWeight: 500,
               color: '#132128', margin: '0 0 14px',
               letterSpacing: '-0.8px', lineHeight: 1.2,
@@ -398,7 +398,7 @@ export default function ProductPillarsSection() {
                   {p.eyebrow}
                 </div>
                 <h3 style={{
-                  fontFamily: "'Droid Serif', Georgia, serif",
+                  fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
                   fontSize: 22, fontWeight: 500,
                   color: '#132128', margin: '0 0 12px',
                   letterSpacing: '-0.5px', lineHeight: 1.25,

@@ -39,29 +39,25 @@ Defined in `/src/constants/typography.ts`. Always use these scales — do not ha
 | `xl` | 40px | Page heroes |
 | `xlClamp` | clamp | Responsive hero titles |
 
-#### Two-font system — this is the rule, not a preference
+#### One typeface — Inter (this is the rule, not a preference)
 
-Only two fonts exist in this codebase:
+The whole site is set in **Inter**, loaded from Google Fonts with the optical-size axis (`opsz`) so large text automatically uses Inter Display. There is no serif anywhere. Droid Serif was removed in December 2026.
 
-| Font | Use |
-|---|---|
-| **Droid Serif** | All `h1`, `h2`, `h3` + **any text rendered at 50px or above**, regardless of element type |
-| **Inter** | Everything else — body copy, `p`, `span`, labels, buttons, captions, `h4`–`h6` |
-
-**The 50px rule:** Any visible text at 50px or larger must use Droid Serif — even if it is a `<div>`, `<p>`, or `<span>`. There is one exception: large numeric stats (e.g. "1M+", "64%", "312") may stay Inter since they are data display, not prose.
-
-**How it is enforced in `globals.css`** (around the "Font foundation" comment):
-1. A global `* { font-family: Inter !important }` rule sets the baseline for all elements.
-2. A second rule `h1, h1 span, h2, h2 span, h3, h3 span { font-family: Droid Serif !important }` overrides headings globally — no per-section overrides needed.
-3. A small exceptions list forces Inter back on the few headings that intentionally stay Inter (success-story hero, contact hero, legal hero, companies-cta h2, candidates-how h3).
-4. Non-heading elements at ≥50px get a targeted ID-scoped rule — see `#home-mission p` as the reference pattern.
+**How it is enforced:**
+1. `globals.css` ("Font foundation") sets `* { font-family: Inter !important }`.
+2. `src/styles/system.css` (imported after `globals.css` in `layout.tsx`) sets every `h1`–`h3` to weight 600 with tight tracking (`-0.025em`), and makes spans inside headings inherit weight and tracking.
+3. Page hero headlines use the `.nh-display` class (clamp 44–88px, weight 600, `-0.045em`). A second `<span>` inside a `.nh-display` heading turns accent green.
 
 **What this means when making changes:**
-- Adding a new `h1`/`h2`/`h3` anywhere automatically gets Droid Serif — no extra CSS needed.
-- Adding body text, labels, or UI copy automatically gets Inter — no extra CSS needed.
-- If a heading must be Inter, add it to the exceptions list in `globals.css` under "Exceptions: headings that must stay Inter".
-- If a non-heading element is set to ≥50px, add a targeted CSS rule in `globals.css` to give it Droid Serif — inline `fontFamily` alone will lose to the `!important` global rule.
-- **Never fight the global rule with inline `fontFamily` alone** — the `!important` in `globals.css` will win. Always add a CSS override when switching fonts on an element that the global rule covers.
+- New headings and body text need no font CSS at all.
+- Big headlines: tighter tracking as size grows (about `-0.04em` to `-0.05em` above 48px).
+- Don't add `fontFamily` inline; don't bring a second typeface back.
+
+#### Design system (`src/styles/system.css`)
+- Tokens: `--nh-ink`, `--nh-black`, `--nh-grey`, `--nh-muted`, `--nh-line`, `--nh-mint`, `--nh-mint-2`, `--nh-green`, `--nh-sage`, `--nh-soft`.
+- Buttons: `.nh-btn` + `--primary` (ink pill) / `--secondary` (white, hairline) / `--light` (on dark) and `--sm` / `--lg` / `--block`. Text link: `.nh-link`. Legacy `.button-primary` / `.button-secondary` are restyled to match; don't use them in new code.
+- Logo: `src/components/brand/Logo.tsx` (`<Logo />`, `<LogoMark />`). Don't use the old `/Image/Nexthire*.svg` files, whose wordmark relied on a font the site never loads.
+- Phone mockups of the app: `src/components/phone/` (`AppPhone`, `SwipeDeck`, `appTokens`, `demoData`). They copy the real app's tints, cyan match pill and tab bar.
 
 - **Weights:** 400 normal · 500 medium · 600 semi-bold · 700 bold · 800 extra-bold
 
