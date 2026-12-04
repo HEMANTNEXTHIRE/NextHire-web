@@ -22,7 +22,9 @@ function priceFor(tier: CandidateTier, cycle: BillingCycle, region: Region) {
   const p = tierPrice(tier, region)
   if (p.monthly === 0) return { main: region === 'IN' ? '₹0' : '$0', per: '', note: 'Free credits, once' }
   if (cycle === 'quarterly') {
-    return { main: money(p.quarterly, region), per: '/month', note: `${money(p.quarterlyTotal, region)} every 3 months` }
+    // The big figure is what checkout charges: the 3 month total. The per month share is a pill beside the
+    // struck monthly price, so the card never says less than she will pay (3 Dec: "399/month" met a 1,198 checkout).
+    return { main: money(p.quarterlyTotal, region), per: 'for 3 months', note: '', perMonth: `${money(p.quarterly, region)}/month`, was: money(p.monthly, region) }
   }
   return { main: money(p.monthly, region), per: '/month', note: 'Billed monthly' }
 }
@@ -108,7 +110,14 @@ export default function PricingPageClient() {
                     <span className="nh-plan__amount">{p.main}</span>
                     {p.per && <span className="nh-plan__per">{p.per}</span>}
                   </div>
-                  <p className="nh-plan__note">{p.note}</p>
+                  {'perMonth' in p ? (
+                    <p className="nh-plan__note">
+                      <span className="nh-plan__pm">{p.perMonth}</span>
+                      <s className="nh-plan__was">{p.was}</s>
+                    </p>
+                  ) : (
+                    <p className="nh-plan__note">{p.note}</p>
+                  )}
                   <a
                     href={CHECKOUT_URL}
                     target="_blank"
