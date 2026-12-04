@@ -73,18 +73,19 @@ const PLAN_THEMES: Record<CandidateTier['id'], PlanTheme> = {
 /* INR-only display strings (campus audience is India) */
 function priceFor(tier: CandidateTier, cycle: BillingCycle) {
   const t = tier.inr
-  if (t.monthly === 0) return { display: '₹0', sub: 'One time free credits', note: ' ' }
+  if (t.monthly === 0) return { display: '₹0', unit: '', perMonth: '', was: '' }
+  const m = t.monthly.toLocaleString('en-IN')
   if (cycle === 'quarterly') {
     const perMo = t.quarterly.toLocaleString('en-IN')
     const total = t.quarterlyTotal.toLocaleString('en-IN')
+    // The big figure is what checkout charges: the 3 month total, never the per month share (3 Dec).
     return {
-      display: `₹${perMo}`,
-      sub: '/mo · billed quarterly',
-      note: `₹${total} every 3 months, credits arrive monthly`,
+      display: `₹${total}`,
+      unit: 'for 3 months',
+      perMonth: `₹${perMo}/month`, was: `₹${m}`,
     }
   }
-  const m = t.monthly.toLocaleString('en-IN')
-  return { display: `₹${m}`, sub: '/mo · billed monthly', note: ' ' }
+  return { display: `₹${m}`, unit: '/month', perMonth: '', was: '' }
 }
 
 const BADGES: Partial<Record<CandidateTier['id'], string>> = {
@@ -269,9 +270,9 @@ export default function PlansSection() {
                   }}>
                     {p.display}
                   </span>
-                  {tier.inr.monthly > 0 && (
-                    <span style={{ fontSize: 15, color: t.priceMuted, marginLeft: 4 }}>
-                      /month
+                  {p.unit && (
+                    <span style={p.unit === '/month' ? { fontSize: 15, color: t.priceMuted, marginLeft: 4 } : { display: 'block', fontSize: 15, color: t.priceMuted, marginTop: 6 }}>
+                      {p.unit}
                     </span>
                   )}
                 </div>
@@ -281,9 +282,14 @@ export default function PlansSection() {
                   fontSize: 12, color: t.priceMuted, lineHeight: 1.4,
                   marginBottom: 20,
                   minHeight: 18,
-                  visibility: p.note.trim() === '' ? 'hidden' : 'visible',
+                  visibility: p.perMonth ? 'visible' : 'hidden',
                 }}>
-                  {p.note.trim() === '' ? ' ' : p.note}
+                  {p.perMonth ? (
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                      <span style={{ fontSize: 13, fontWeight: 600, color: '#166534', background: '#dcfce7', borderRadius: 9999, padding: '2px 10px' }}>{p.perMonth}</span>
+                      <s style={{ fontSize: 13 }}>{p.was}</s>
+                    </span>
+                  ) : ' '}
                 </div>
 
                 {/* CTA */}
