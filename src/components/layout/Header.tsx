@@ -13,10 +13,9 @@ import {
 import Logo from '@/components/brand/Logo'
 
 const APP_URL = 'https://app.nexthireconsulting.com'
-/* Log in opens the app's home for now. The app's own /login (straight to the Sign in screen)
-   is on the nexthire branch feat/www-login-hint; switch this to `${APP_URL}/login` once that
-   is deployed. Job seekers, the RM team and company users all sign in to the same app. */
-const LOGIN_URL = APP_URL
+/* Log in opens the app's /login, which goes straight to the Sign in screen (or Home if signed in).
+   Job seekers, the RM team and company users all sign in to the same app. */
+const LOGIN_URL = `${APP_URL}/login`
 
 /* Cal.com popup, wired site-wide by CalInit */
 const CAL_ATTRS = {
